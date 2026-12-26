@@ -276,6 +276,29 @@ a:hover {
   animation-delay: calc(var(--s) * var(--u));
 }
 
+.flow.armed .edge-head {
+  opacity: 0;
+}
+
+.flow.armed.play .edge-head {
+  animation: flow-head 120ms ease-out forwards;
+  animation-delay: calc(var(--s) * var(--u) + 300ms);
+}
+
+/* The safety net set by script: lines and arrowheads end up visible no matter what. */
+.flow.done .edge,
+.flow.done .edge-head {
+  opacity: 1 !important;
+  stroke-dashoffset: 0 !important;
+  animation: none !important;
+}
+
+@keyframes flow-head {
+  to {
+    opacity: 1;
+  }
+}
+
 .flow.armed.play .node rect {
   animation: flow-pass 900ms ease-out;
   animation-delay: calc(var(--s) * var(--u));

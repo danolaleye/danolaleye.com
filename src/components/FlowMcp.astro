@@ -8,18 +8,25 @@
     Claude signs in through OAuth as an admin. Read tools go straight to the records. Write tools create a pending
     change in an approval queue, and only an admin's approval applies it to the records.
   </desc>
-  <defs>
-    <marker id="fm-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0 L8 4 L0 8 z" class="arrowhead"></path>
-    </marker>
-  </defs>
+  <!-- Connectors are drawn by hand: elbows with rounded corners, and each arrowhead placed exactly
+       at the edge of the box it points to, so no arrow can come out tilted. -->
+  <path d="M102 111 H117" class="edge" pathLength="1" style="--s: 1"></path>
+  <polygon points="117,107 123,111 117,115" class="edge-head" style="--s: 1"></polygon>
 
-  <line x1="102" y1="111" x2="121" y2="111" class="edge" pathLength="1" style="--s: 1" marker-end="url(#fm-arrow)"></line>
-  <path d="M248 99 H252 C 266 99, 252 42, 264 42 H269" class="edge" pathLength="1" style="--s: 3" marker-end="url(#fm-arrow)"></path>
-  <path d="M248 123 H252 C 266 123, 252 180, 264 180 H269" class="edge" pathLength="1" style="--s: 7" marker-end="url(#fm-arrow)"></path>
-  <path d="M404 42 C 500 42, 556 105, 585 105" class="edge" pathLength="1" style="--s: 5" marker-end="url(#fm-arrow)"></path>
-  <line x1="406" y1="180" x2="425" y2="180" class="edge" pathLength="1" style="--s: 9" marker-end="url(#fm-arrow)"></line>
-  <path d="M564 180 C 618 180, 644 172, 644 145" class="edge" pathLength="1" style="--s: 11" marker-end="url(#fm-arrow)"></path>
+  <path d="M248 99 H254 Q260 99 260 93 V48 Q260 42 266 42" class="edge" pathLength="1" style="--s: 3"></path>
+  <polygon points="265,38 271,42 265,46" class="edge-head" style="--s: 3"></polygon>
+
+  <path d="M248 123 H254 Q260 123 260 129 V174 Q260 180 266 180" class="edge" pathLength="1" style="--s: 7"></path>
+  <polygon points="265,176 271,180 265,184" class="edge-head" style="--s: 7"></polygon>
+
+  <path d="M404 42 H568 Q574 42 574 48 V99 Q574 105 580 105 H581" class="edge" pathLength="1" style="--s: 5"></path>
+  <polygon points="581,101 587,105 581,109" class="edge-head" style="--s: 5"></polygon>
+
+  <path d="M404 180 H421" class="edge" pathLength="1" style="--s: 9"></path>
+  <polygon points="421,176 427,180 421,184" class="edge-head" style="--s: 9"></polygon>
+
+  <path d="M564 180 H638 Q644 180 644 174 V148" class="edge" pathLength="1" style="--s: 11"></path>
+  <polygon points="640,148 644,142 648,148" class="edge-head" style="--s: 11"></polygon>
 
   <g class="node" style="--s: 0"><rect x="0" y="81" width="100" height="60" rx="8"></rect>
     <text x="12" y="105" class="t">Claude</text><text x="12" y="124" class="s">AI client</text></g>
@@ -71,7 +78,7 @@
     stroke-width: 1.25;
   }
 
-  .arrowhead {
+  .edge-head {
     fill: var(--muted);
   }
 </style>

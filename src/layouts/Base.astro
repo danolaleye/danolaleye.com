@@ -106,12 +106,15 @@ const ogImage = new URL(image, Astro.site);
           (items) => {
             for (const item of items) {
               if (item.isIntersecting) {
-                item.target.classList.add('play');
-                seen.unobserve(item.target);
+                const svg = item.target;
+                svg.classList.add('play');
+                seen.unobserve(svg);
+                // Safety net: once the run-through should be over, show every line whatever the animation did.
+                setTimeout(() => svg.classList.add('done'), 7000);
               }
             }
           },
-          { threshold: 0.6 },
+          { threshold: 0.25 },
         );
         flows.forEach((f) => {
           f.classList.add('armed');

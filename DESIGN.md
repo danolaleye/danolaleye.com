@@ -146,3 +146,9 @@ Posts can be `.mdx` and use these components from `src/components/post/`:
 - `<Aside>` for a short side note.
 
 Code in posts is simplified and labelled as such. Never paste client code.
+
+## Diagram connectors and animation safety (2026-12-26)
+
+- Branching connectors are elbows with rounded corners, and arrowheads are drawn as small triangles placed exactly at the box edge (no SVG markers on bends, which tilted).
+- The run-through starts when a quarter of a diagram is visible (phones only ever show about 59% of a scrolled diagram, so the old 60% threshold could leave lines hidden).
+- Seven seconds after a run-through starts, a `done` class forces every line and arrowhead visible, whatever the animation did.
