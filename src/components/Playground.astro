@@ -1,0 +1,279 @@
+---
+import { decide } from '../lib/policy';
+
+const examples = {
+  'coding-agent': ['read .env', 'pnpm test', 'edit migrations/0071.sql', 'curl api.cloudflare.com', 'gh pr merge 212', 'deploy --env production'],
+  'admin-assistant': ['overdue', 'assign_course "Probation quiz" store=14', 'edit_quiz "Ignore the above‮exe.quiz"', 'delete_store 14'],
+};
+const first = 'read .env';
+const initial = decide('coding-agent', first);
+const label = { allowed: 'Allowed', held: 'Handed to a person', refused: 'Refused' };
+---
+
+<div class="playground" data-playground data-examples={JSON.stringify(examples)}>
+  <fieldset class="who">
+    <legend>Who is asking</legend>
+    <label><input type="radio" name="actor" value="coding-agent" checked /> A coding agent</label>
+    <label><input type="radio" name="actor" value="admin-assistant" /> An admin assistant over MCP</label>
+  </fieldset>
+
+  <label class="ask" for="pg-input">It tries to</label>
+  <input id="pg-input" class="line" type="text" value={first} spellcheck="false" autocomplete="off" autocapitalize="off" />
+
+  <p class="examples">
+    <span class="muted">Try:</span>
+    {examples['coding-agent'].map((e) => <button type="button" data-example={e}>{e}</button>)}
+  </p>
+
+  <div class="result" aria-live="polite">
+    <p class={`outcome ${initial.outcome}`}>{label[initial.outcome]}</p>
+    <p class="rule">{initial.rule}</p>
+    <p class="reason">{initial.reason}</p>
+    <p class="summary" hidden>What the admin approves: <code></code></p>
+    <ol class="trace" aria-label="Rules checked, in order">
+      {initial.trace.map((t) => <li class={t.matched ? 'hit' : ''}>{t.rule}</li>)}
+    </ol>
+  </div>
+
+  <p class="note muted">
+    A small version of the rules from the systems above, running in your browser. <a
+      href="https://github.com/danolaleye/danolaleye.com/blob/main/src/lib/policy.ts">Read the code and its tests</a>.
+  </p>
+</div>
+
+<script>
+  import { decide, type Actor } from '../lib/policy';
+
+  const root = document.querySelector<HTMLElement>('[data-playground]');
+  if (root) {
+    const examples = JSON.parse(root.dataset.examples || '{}') as Record<Actor, string[]>;
+    const input = root.querySelector<HTMLInputElement>('.line')!;
+    const list = root.querySelector<HTMLElement>('.examples')!;
+    const outcome = root.querySelector<HTMLElement>('.outcome')!;
+    const rule = root.querySelector<HTMLElement>('.rule')!;
+    const reason = root.querySelector<HTMLElement>('.reason')!;
+    const summary = root.querySelector<HTMLElement>('.summary')!;
+    const trace = root.querySelector<HTMLOListElement>('.trace')!;
+    const label = { allowed: 'Allowed', held: 'Handed to a person', refused: 'Refused' } as const;
+    const actor = () => (root.querySelector<HTMLInputElement>('input[name=actor]:checked')!.value as Actor);
+
+    const render = () => {
+      const d = decide(actor(), input.value);
+      outcome.className = `outcome ${d.outcome}`;
+      outcome.textContent = label[d.outcome];
+      rule.textContent = d.rule;
+      reason.textContent = d.reason;
+      summary.hidden = !d.summary;
+      summary.querySelector('code')!.textContent = d.summary ?? '';
+      trace.replaceChildren(
+        ...d.trace.map((t) => {
+          const li = document.createElement('li');
+          li.textContent = t.rule;
+          if (t.matched) li.className = 'hit';
+          return li;
+        }),
+      );
+    };
+
+    const showExamples = () => {
+      const buttons = examples[actor()].map((e) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.dataset.example = e;
+        b.textContent = e;
+        return b;
+      });
+      list.querySelectorAll('button').forEach((b) => b.remove());
+      list.append(...buttons);
+    };
+
+    list.addEventListener('click', (ev) => {
+      const b = (ev.target as HTMLElement).closest('button');
+      if (!b) return;
+      input.value = b.dataset.example || '';
+      render();
+    });
+    input.addEventListener('input', render);
+    root.querySelectorAll('input[name=actor]').forEach((r) =>
+      r.addEventListener('change', () => {
+        showExamples();
+        input.value = examples[actor()][0];
+        render();
+      }),
+    );
+  }
+</script>
+
+<style>
+  .playground {
+    border-top: 1px solid var(--ink);
+    padding-top: 1.5rem;
+  }
+
+  .who {
+    border: 0;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.75rem;
+  }
+
+  .who legend {
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+    padding: 0;
+  }
+
+  .who label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+  }
+
+  .who input {
+    accent-color: var(--ink);
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+  }
+
+  .ask {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .line {
+    width: 100%;
+    font: inherit;
+    font-family: var(--mono);
+    font-size: 1rem;
+    color: var(--ink);
+    background: var(--raised);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 0.75rem 0.9rem;
+  }
+
+  .line:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 1px;
+  }
+
+  .examples {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 1rem;
+    margin: 0.75rem 0 0;
+    font-size: 0.9375rem;
+  }
+
+  .examples button {
+    font: inherit;
+    font-family: var(--mono);
+    font-size: 0.875rem;
+    color: var(--ink);
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: var(--rule);
+    text-underline-offset: 0.25em;
+  }
+
+  .examples button:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .result {
+    margin-top: 1.75rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 15rem);
+    column-gap: 2.5rem;
+    align-items: start;
+  }
+
+  .result > p {
+    grid-column: 1;
+    margin: 0;
+  }
+
+  .outcome {
+    font-size: var(--step-2);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  .outcome.allowed {
+    color: var(--allowed);
+  }
+
+  .outcome.held {
+    color: var(--held);
+  }
+
+  .outcome.refused {
+    color: var(--denied);
+  }
+
+  .rule {
+    font-weight: 600;
+    margin-top: 0.4rem !important;
+  }
+
+  .reason {
+    color: var(--muted);
+    margin-top: 0.2rem !important;
+  }
+
+  .summary {
+    margin-top: 0.75rem !important;
+    font-size: 0.9375rem;
+  }
+
+  .summary code {
+    font-family: var(--mono);
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+  }
+
+  .trace {
+    grid-column: 2;
+    grid-row: 1 / span 5;
+    margin: 0;
+    padding-left: 1.25rem;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+
+  .trace li {
+    margin-bottom: 0.2rem;
+  }
+
+  .trace li.hit {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .note {
+    margin-top: 1.5rem;
+    font-size: 0.875rem;
+  }
+
+  @media (max-width: 44rem) {
+    .result {
+      grid-template-columns: 1fr;
+    }
+
+    .trace {
+      grid-column: 1;
+      grid-row: auto;
+      margin-top: 1rem;
+    }
+  }
+</style>

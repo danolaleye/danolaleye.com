@@ -79,3 +79,12 @@ Daniel liked the layout but flagged the dark console as generic AI-site styling 
 - The right column now opens with three paragraphs about the work, as Brittany Chiang's does.
 - The name is the headline, bold sans; title under it; the positioning line is a short muted subtitle. The serif display face is gone.
 - Diagrams sit between hairlines instead of in floating rounded cards.
+
+## Revision 5 (2026-12-26): closing the gap with the leaders
+
+- Share images per page (`public/og/`, rendered by `scripts/og.sh` from `scripts/og-template.html`).
+- Sitemap, RSS feed, robots pointing at the sitemap.
+- Home nav follows the reader (Work, Experience). Rows respond to hover. Cross-page view transitions (CSS only, off with reduced motion).
+- "Now" line and a resume PDF (no phone number) linked from the home page and the sidebar.
+- Third case study: the database-read rescue, with its own diagram.
+- Guardrail playground: a real, tested policy engine (`src/lib/policy.ts`, 14 tests) with a form in the site's own style. Planned: swap in the Go gateway's engine compiled to WebAssembly in Phase 2.

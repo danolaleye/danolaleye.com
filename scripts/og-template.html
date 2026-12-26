@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face { font-family: 'Public Sans'; src: url('../node_modules/@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; }
+  body { background: #eef1f3; color: #18212b; font-family: 'Public Sans', sans-serif; padding: 72px 80px; display: flex; flex-direction: column; justify-content: space-between; }
+  .kicker { font-size: 28px; font-weight: 600; color: #5a6573; }
+  h1 { font-size: 76px; line-height: 1.02; letter-spacing: -0.035em; font-weight: 700; max-width: 980px; margin-top: 20px; }
+  .sub { font-size: 30px; line-height: 1.35; color: #5a6573; max-width: 900px; margin-top: 24px; }
+  .foot { display: flex; justify-content: space-between; align-items: center; font-size: 26px; border-top: 2px solid #18212b; padding-top: 24px; }
+  .foot b { font-weight: 700; }
+  .marks { display: flex; gap: 22px; font-size: 22px; font-weight: 600; }
+  .a { color: #2c6a4d; } .h { color: #8f620e; } .d { color: #a1372e; }
+</style>
+</head>
+<body>
+  <div>
+    <p class="kicker" id="kicker"></p>
+    <h1 id="title"></h1>
+    <p class="sub" id="sub"></p>
+  </div>
+  <div class="foot"><span><b>Daniel Olaleye</b>, senior software engineer</span><span class="marks"><span class="a">allowed</span><span class="h">held</span><span class="d">refused</span></span></div>
+  <script>
+    const q = new URLSearchParams(location.search);
+    for (const k of ['kicker', 'title', 'sub']) document.getElementById(k).textContent = q.get(k) || '';
+  </script>
+</body>
+</html>

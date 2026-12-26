@@ -7,10 +7,12 @@ import { getCollection } from 'astro:content';
 interface Props {
   title?: string;
   description?: string;
+  image?: string;
 }
 
 const {
   title,
+  image = '/og/home.png',
   description = 'Daniel Olaleye is a senior software engineer in Ottawa who builds AI agent systems and makes them safe to run.',
 } = Astro.props;
 
@@ -19,11 +21,13 @@ const posts = await getCollection('writing', ({ data }) => !data.draft);
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isHome = path === '/' || path === '/index';
 const nav = [
-  { href: '/#work', label: 'Work', active: path.startsWith('/work') },
+  { href: '/#work', label: 'Work', active: path.startsWith('/work'), section: 'work' },
+  ...(isHome ? [{ href: '/#experience', label: 'Experience', active: false, section: 'experience' }] : []),
   ...(posts.length ? [{ href: '/writing', label: 'Writing', active: path.startsWith('/writing') }] : []),
   { href: '/about', label: 'About', active: path.startsWith('/about') },
 ];
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image, Astro.site);
 ---
 
 <!doctype html>
@@ -39,6 +43,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
+    <link rel="alternate" type="application/rss+xml" title="Daniel Olaleye, writing" href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#eef1f3" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#161b21" media="(prefers-color-scheme: dark)" />
   </head>
@@ -60,7 +71,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
               {
                 nav.map((item) => (
                   <li>
-                    <a href={item.href} aria-current={item.active ? 'page' : undefined}>
+                    <a href={item.href} aria-current={item.active ? 'page' : undefined} data-section={isHome ? item.section : undefined}>
                       {item.label}
                     </a>
                   </li>
@@ -73,6 +84,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
           <li><a href="mailto:danolaleye@gmail.com">danolaleye@gmail.com</a></li>
           <li><a href="https://www.linkedin.com/in/dan-olaleye">LinkedIn</a></li>
           <li><a href="https://github.com/danolaleye">GitHub</a></li>
+          <li><a href="/Daniel-Olaleye-Resume.pdf">Resume (PDF)</a></li>
         </ul>
       </aside>
       <main id="main" class="content">
@@ -102,6 +114,26 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         flows.forEach((f) => {
           f.classList.add('armed');
           seen.observe(f);
+        });
+      }
+
+      // On the home page, the nav follows the reader: the section in view is marked.
+      const spyLinks = document.querySelectorAll<HTMLAnchorElement>('nav a[data-section]');
+      if (spyLinks.length && 'IntersectionObserver' in window) {
+        const spy = new IntersectionObserver(
+          (items) => {
+            for (const item of items) {
+              if (!item.isIntersecting) continue;
+              spyLinks.forEach((a) =>
+                a.dataset.section === item.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'),
+              );
+            }
+          },
+          { rootMargin: '-35% 0px -55% 0px' },
+        );
+        spyLinks.forEach((a) => {
+          const target = document.getElementById(a.dataset.section || '');
+          if (target) spy.observe(target);
         });
       }
 
@@ -196,7 +228,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   }
 
   nav a:hover,
-  nav a[aria-current='page'] {
+  nav a[aria-current] {
     color: var(--ink);
   }
 
@@ -259,7 +291,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     }
 
     nav a:hover::before,
-    nav a[aria-current='page']::before {
+    nav a[aria-current]::before {
       width: 2.5rem;
       opacity: 1;
     }

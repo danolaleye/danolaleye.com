@@ -2,13 +2,15 @@
 import Base from '../layouts/Base.astro';
 import FlowFactory from '../components/FlowFactory.astro';
 import FlowMcp from '../components/FlowMcp.astro';
+import FlowReads from '../components/FlowReads.astro';
+import Playground from '../components/Playground.astro';
 import { getCollection } from 'astro:content';
 
 const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
 const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.published.valueOf() - a.data.published.valueOf(),
 );
-const diagrams = { factory: FlowFactory, mcp: FlowMcp };
+const diagrams = { factory: FlowFactory, mcp: FlowMcp, reads: FlowReads };
 
 const roles = [
   { when: '2022 to now', what: 'Full-Stack Software Engineer, Proof Digital', detail: 'Client platforms end to end, AI agents and the guardrails around them. Lead developers on client builds.' },
@@ -45,6 +47,11 @@ const products = [
     <p>
       Before software I spent six years as a business analyst at an investment bank. I still start every project by
       asking who will use it and what happens when it goes wrong.
+    </p>
+    <p class="now">
+      <span class="now-when">Now, December 2026.</span> Running the AI software factory on our client platforms and adding
+      to its guardrails. Outside work I’m learning Go and starting an open-source authorization gateway for AI agents,
+      which I’ll write about here. My <a href="/Daniel-Olaleye-Resume.pdf">resume</a> is here as a PDF.
     </p>
   </section>
 
@@ -96,7 +103,15 @@ const products = [
     )
   }
 
-  <section class="block" aria-labelledby="exp-heading">
+  <section class="block" id="guardrails" aria-labelledby="pg-heading">
+    <h2 id="pg-heading">Try the guardrails</h2>
+    <p class="prose pg-intro">
+      Pick who is asking and type what it wants to do. The rules decide, in order, and anything they don’t allow is refused.
+    </p>
+    <Playground />
+  </section>
+
+  <section class="block" id="experience" aria-labelledby="exp-heading">
     <h2 id="exp-heading">Experience</h2>
     <ul class="rows">
       {
@@ -151,6 +166,19 @@ const products = [
     font-weight: 600;
   }
 
+  .now {
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+    font-size: 1rem;
+    color: var(--muted);
+  }
+
+  .now-when {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
   .projects {
     display: grid;
     gap: 4.5rem;
@@ -198,6 +226,10 @@ const products = [
   .facts li {
     padding-top: 0.6rem;
     border-top: 1px solid var(--ink);
+  }
+
+  .pg-intro {
+    margin-bottom: 1.5rem;
   }
 
   .ask {

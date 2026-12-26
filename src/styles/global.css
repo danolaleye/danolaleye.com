@@ -63,6 +63,21 @@
   box-sizing: border-box;
 }
 
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
@@ -169,6 +184,23 @@ a:hover {
   column-gap: 2rem;
   padding: 1.1rem 0;
   border-top: 1px solid var(--rule);
+}
+
+.rows li {
+  border-radius: 8px;
+  transition: background-color 160ms ease;
+}
+
+@media (hover: hover) {
+  .rows li:hover {
+    background: var(--raised);
+    box-shadow: 0 0 0 0.75rem var(--raised);
+  }
+
+  .rows li:hover + li,
+  .rows li:hover {
+    border-top-color: transparent;
+  }
 }
 
 .rows li:last-child {
