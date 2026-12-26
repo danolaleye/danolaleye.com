@@ -14,3 +14,5 @@ pnpm build    # writes dist/
 - Design decisions: `DESIGN.md`
 
 Requires Node 22.12 or newer (Astro 6). Deploy with `pnpm deploy` (Cloudflare Pages project `danolaleye`).
+
+Pushing to `main` deploys automatically through GitHub Actions (`.github/workflows/deploy.yml`), using the `CLOUDFLARE_API_TOKEN` repository secret. `pnpm run deploy` still works from a laptop.
