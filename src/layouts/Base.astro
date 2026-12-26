@@ -45,6 +45,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
+    <div class="lamp" aria-hidden="true"></div>
     <div class="frame">
       <aside class="identity">
         <div class="identity-top">
@@ -82,11 +83,61 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         </footer>
       </main>
     </div>
+    <script>
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Diagrams: arm them, then play each once when it is mostly in view.
+      if (!still && 'IntersectionObserver' in window) {
+        const flows = document.querySelectorAll('svg.flow');
+        const seen = new IntersectionObserver(
+          (items) => {
+            for (const item of items) {
+              if (item.isIntersecting) {
+                item.target.classList.add('play');
+                seen.unobserve(item.target);
+              }
+            }
+          },
+          { threshold: 0.6 },
+        );
+        flows.forEach((f) => {
+          f.classList.add('armed');
+          seen.observe(f);
+        });
+      }
+
+      // Inspection light: follows a mouse or trackpad pointer only.
+      const lamp = document.querySelector<HTMLElement>('.lamp');
+      if (lamp && !still && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        let frame = 0;
+        let x = 0;
+        let y = 0;
+        window.addEventListener(
+          'pointermove',
+          (e) => {
+            x = e.clientX;
+            y = e.clientY;
+            if (!frame) {
+              frame = requestAnimationFrame(() => {
+                lamp.style.setProperty('--lx', `${x}px`);
+                lamp.style.setProperty('--ly', `${y}px`);
+                lamp.classList.add('on');
+                frame = 0;
+              });
+            }
+          },
+          { passive: true },
+        );
+        document.documentElement.addEventListener('pointerleave', () => lamp.classList.remove('on'));
+      }
+    </script>
   </body>
 </html>
 
 <style>
   .frame {
+    position: relative;
+    z-index: 1;
     max-width: var(--frame);
     margin: 0 auto;
     padding: 0 var(--gutter);

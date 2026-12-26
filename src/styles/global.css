@@ -19,6 +19,8 @@
   --allowed-on-dark: #74c69d;
   --held-on-dark: #e6b85c;
   --denied-on-dark: #f0897e;
+  --pass-fill: #e2e7ec;
+  --hold-fill: #f4e7c9;
 
   --serif: 'Newsreader Variable', 'Newsreader', Georgia, serif;
   --sans: 'Public Sans Variable', 'Public Sans', system-ui, sans-serif;
@@ -51,6 +53,8 @@
     --allowed: #74c69d;
     --held: #e6b85c;
     --denied: #f0897e;
+    --pass-fill: #2b3540;
+    --hold-fill: #3b3221;
   }
 }
 
@@ -211,6 +215,122 @@ a:hover {
   .diagram-scroll .flow {
     min-width: 36rem;
   }
+}
+
+/* Diagrams run once when they scroll into view: a request lights each step in turn.
+   "armed" is set by script, so without JavaScript (or with reduced motion) the diagram is simply static. */
+.flow {
+  --u: 380ms;
+}
+
+.flow.armed .edge {
+  opacity: 0;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.flow.armed.play .edge {
+  animation: flow-draw 360ms ease-out forwards;
+  animation-delay: calc(var(--s) * var(--u));
+}
+
+.flow.armed.play .node rect {
+  animation: flow-pass 900ms ease-out;
+  animation-delay: calc(var(--s) * var(--u));
+}
+
+.flow.armed.play .node.twice rect {
+  animation:
+    flow-pass 900ms ease-out calc(var(--s) * var(--u)),
+    flow-pass 900ms ease-out calc(var(--s2) * var(--u));
+}
+
+.flow.armed.play .node.hold rect {
+  animation: flow-hold 1400ms ease-out;
+  animation-delay: calc(var(--s) * var(--u));
+}
+
+.flow.armed.play .node.final rect {
+  animation: flow-pass 900ms ease-out calc(var(--s) * var(--u)), flow-done 600ms ease-out forwards calc(var(--s) * var(--u) + 300ms);
+}
+
+.flow.armed.play .node.twice.final rect {
+  animation:
+    flow-pass 900ms ease-out calc(var(--s) * var(--u)),
+    flow-done 600ms ease-out forwards calc(var(--s2) * var(--u) + 300ms);
+}
+
+.flow.armed.play .blocked .x-bg {
+  animation: flow-refuse 900ms ease-out;
+  animation-delay: calc(var(--s) * var(--u));
+}
+
+.flow.armed.play .blocked .edge-blocked {
+  animation: flow-refuse-line 900ms ease-out;
+  animation-delay: calc(var(--s) * var(--u));
+}
+
+@keyframes flow-draw {
+  to {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes flow-pass {
+  30% {
+    stroke: var(--ink);
+    stroke-width: 2;
+    fill: var(--pass-fill);
+  }
+}
+
+@keyframes flow-hold {
+  25%,
+  70% {
+    stroke: var(--held);
+    stroke-width: 2.5;
+    fill: var(--hold-fill);
+  }
+}
+
+@keyframes flow-done {
+  to {
+    stroke: var(--allowed);
+    stroke-width: 1.75;
+  }
+}
+
+@keyframes flow-refuse {
+  30% {
+    fill: var(--denied);
+  }
+}
+
+@keyframes flow-refuse-line {
+  30% {
+    stroke-width: 2.5;
+  }
+}
+
+/* Inspection light: a faint dot grid shows around the pointer. Desktop only. */
+.lamp {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 400ms ease;
+  background-image:
+    radial-gradient(circle at center, color-mix(in srgb, var(--ink) 30%, transparent) 1px, transparent 1.5px),
+    radial-gradient(520px circle at var(--lx, 50%) var(--ly, 30%), color-mix(in srgb, var(--ink) 5%, transparent), transparent 70%);
+  background-size: 22px 22px, 100% 100%;
+  -webkit-mask-image: radial-gradient(260px circle at var(--lx, 50%) var(--ly, 30%), #000, transparent 75%);
+  mask-image: radial-gradient(260px circle at var(--lx, 50%) var(--ly, 30%), #000 0%, #000 20%, transparent 75%);
+}
+
+.lamp.on {
+  opacity: 1;
 }
 
 .visually-hidden {

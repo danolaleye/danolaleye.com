@@ -66,3 +66,8 @@ First version was a single narrow column with a plain table; on wide screens a t
 - The decision log became a dark console panel with a live feed: a request arrives every 2.6 s, shows "checking", then gets its decision. Pauses on hover and in background tabs; static for reduced motion.
 - Each case study has a drawn diagram (factory flow with production blocked; MCP reads vs writes through the approval queue) and three proof facts.
 - Experience timeline added to the home page for recruiters.
+
+## Revision 3 (2026-12-25): a little more life, still quiet
+
+- **Inspection light.** A faint dot grid and soft glow follow the pointer, like a lamp over a blueprint. Desktop with a mouse or trackpad only; off with reduced motion. (Prompted by Brittany Chiang's cursor spotlight, reworked to fit the subject.)
+- **Diagrams run once on scroll.** In the factory, a ticket lights each step, the blocked line to production flashes red as it passes the agent, and Dev ends green. In the MCP diagram, a read goes straight to the records, then a write holds amber at the approval queue before it reaches them. Static without JavaScript or with reduced motion.

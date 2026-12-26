@@ -25,14 +25,14 @@ const y = 8;
   </defs>
 
   {
-    nodes.slice(0, -1).map((n) => (
-      <line x1={n.x + w + 2} y1={y + h / 2} x2={n.x + 144 - 3} y2={y + h / 2} class="edge" marker-end="url(#ff-arrow)" />
+    nodes.slice(0, -1).map((n, i) => (
+      <line x1={n.x + w + 2} y1={y + h / 2} x2={n.x + 144 - 3} y2={y + h / 2} class="edge" pathLength="1" style={`--s: ${i === 0 ? 1 : i * 2 + 2}`} marker-end="url(#ff-arrow)" />
     ))
   }
 
   {
-    nodes.map((n) => (
-      <g class={n.person ? 'node person' : 'node'}>
+    nodes.map((n, i) => (
+      <g class={`node${n.person ? ' person' : ''}${i === nodes.length - 1 ? ' final' : ''}`} style={`--s: ${i === 0 ? 0 : i * 2 + 1}`}>
         <rect x={n.x} y={y} width={w} height={h} rx="8" />
         <text x={n.x + 12} y={y + 24} class="t">{n.title}</text>
         {n.sub.map((line, i) => (
@@ -44,7 +44,7 @@ const y = 8;
     ))
   }
 
-  <g class="blocked">
+  <g class="blocked" style="--s: 3">
     <line x1="206" y1={y + h + 2} x2="206" y2="152" class="edge-blocked"></line>
     <g transform="translate(206 118)">
       <circle r="9" class="x-bg"></circle>
