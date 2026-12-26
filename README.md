@@ -13,4 +13,4 @@ pnpm build    # writes dist/
 - Photo for the About page: `public/daniel.jpg` (shown only if the file exists)
 - Design decisions: `DESIGN.md`
 
-Requires Node 22.12 or newer (Astro 6).
+Requires Node 22.12 or newer (Astro 6). Deploy with `pnpm deploy` (Cloudflare Pages project `danolaleye`).
