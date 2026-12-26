@@ -152,3 +152,10 @@ Code in posts is simplified and labelled as such. Never paste client code.
 - Branching connectors are elbows with rounded corners, and arrowheads are drawn as small triangles placed exactly at the box edge (no SVG markers on bends, which tilted).
 - The run-through starts when a quarter of a diagram is visible (phones only ever show about 59% of a scrolled diagram, so the old 60% threshold could leave lines hidden).
 - Seven seconds after a run-through starts, a `done` class forces every line and arrowhead visible, whatever the animation did.
+
+## Search (2026-12-26)
+
+- Structured data (`src/lib/seo.ts`): Person and WebSite on the home page, ProfilePage on About, BlogPosting on posts, Article on case studies. The 404 page is `noindex`.
+- Posts and case studies are `og:type` article with published time; every page has author and site name.
+- The sitemap carries each post's `updated` (or `published`) date. Set `updated:` in a post's front matter when it changes meaningfully.
+- `pnpm run deploy` ends by pinging IndexNow (Bing and others) with every sitemap URL; the key file is in `public/`. Google uses Search Console instead.

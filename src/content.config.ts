@@ -24,6 +24,8 @@ const writing = defineCollection({
     tagline: z.string().optional(),
     summary: z.string(),
     published: z.coerce.date(),
+    /** Set when a published post is meaningfully changed. */
+    updated: z.coerce.date().optional(),
     draft: z.boolean().default(false),
     tags: z.array(z.enum(['ai-agents', 'security', 'performance', 'reliability', 'go'])).default([]),
   }),

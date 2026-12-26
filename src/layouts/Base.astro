@@ -9,11 +9,21 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  /** schema.org JSON-LD for this page. */
+  jsonLd?: object;
+  /** 'article' for posts and case studies; adds published time to the share tags. */
+  type?: 'website' | 'article';
+  published?: Date;
+  noindex?: boolean;
 }
 
 const {
   title,
   image = '/og/home.png',
+  jsonLd,
+  type = 'website',
+  published,
+  noindex = false,
   description = 'Daniel Olaleye is a senior software engineer in Ottawa who builds AI agent systems and makes them safe to run.',
 } = Astro.props;
 
@@ -43,7 +53,14 @@ const ogImage = new URL(image, Astro.site);
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content="Daniel Olaleye" />
+    <meta property="og:locale" content="en_CA" />
+    <meta name="author" content="Daniel Olaleye" />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
+    {published && <meta property="article:author" content="https://danolaleye.com/about" />}
+    {noindex && <meta name="robots" content="noindex" />}
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />

@@ -7,9 +7,10 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "deploy": "node scripts/og.mjs && astro build && wrangler pages deploy dist --project-name danolaleye --branch main",
+    "deploy": "node scripts/og.mjs && astro build && wrangler pages deploy dist --project-name danolaleye --branch main && node scripts/indexnow.mjs",
     "test": "vitest run",
-    "og": "node scripts/og.mjs"
+    "og": "node scripts/og.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "5.0.6",

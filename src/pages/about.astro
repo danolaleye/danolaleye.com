@@ -2,9 +2,10 @@
 import Base from '../layouts/Base.astro';
 
 
+import { aboutGraph } from '../lib/seo';
 ---
 
-<Base title="About" description="About Daniel Olaleye, senior software engineer in Ottawa.">
+<Base title="About" description="About Daniel Olaleye, senior software engineer in Ottawa." jsonLd={aboutGraph()}>
   <article class="about">
     <div class="intro">
       <img class="photo" src="/daniel.jpg" alt="Daniel Olaleye" width="240" height="300" />

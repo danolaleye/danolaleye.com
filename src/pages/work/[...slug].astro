@@ -13,9 +13,16 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 const Diagram = { factory: FlowFactory, mcp: FlowMcp, reads: FlowReads }[entry.data.diagram];
+import { caseStudyGraph } from '../../lib/seo';
 ---
 
-<Base title={entry.data.title} description={entry.data.summary} image={`/og/${entry.id}.png`}>
+<Base
+  title={entry.data.title}
+  description={entry.data.summary}
+  image={`/og/${entry.id}.png`}
+  type="article"
+  jsonLd={caseStudyGraph({ slug: entry.id, title: entry.data.title, summary: entry.data.summary, year: entry.data.year })}
+>
   <article class="case">
     <header class="prose">
       <h1 class="page-title">{entry.data.title}</h1>

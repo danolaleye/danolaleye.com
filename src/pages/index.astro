@@ -28,9 +28,10 @@ const products = [
     detail: 'Weekly companion visits for older adults in Ontario, in English and French. Its AI features redact personal details and are tested against a golden set.',
   },
 ];
+import { homeGraph } from '../lib/seo';
 ---
 
-<Base>
+<Base jsonLd={homeGraph()}>
   <section class="about prose" aria-label="About">
     <p>
       Hi, I’m Daniel. I like building software that people depend on every day, and lately, making AI agents safe
