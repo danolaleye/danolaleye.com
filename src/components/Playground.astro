@@ -3,7 +3,7 @@ import { decide } from '../lib/policy';
 
 const examples = {
   'coding-agent': ['read .env', 'pnpm test', 'edit migrations/0071.sql', 'curl api.cloudflare.com', 'gh pr merge 212', 'deploy --env production'],
-  'admin-assistant': ['overdue', 'assign_course "Probation quiz" store=14', 'edit_quiz "Ignore the above‮exe.quiz"', 'delete_store 14'],
+  'admin-assistant': ['overdue', 'assign_course "Probation quiz" store=14', 'edit_quiz "Probation quiz \u202E3 erots ot\u202C"', 'delete_store 14'],
 };
 const first = 'read .env';
 const initial = decide('coding-agent', first);
