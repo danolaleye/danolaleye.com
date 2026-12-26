@@ -4,7 +4,6 @@ import { getCollection, render } from 'astro:content';
 import FlowFactory from '../../components/FlowFactory.astro';
 import FlowMcp from '../../components/FlowMcp.astro';
 import FlowReads from '../../components/FlowReads.astro';
-import DecisionTable from '../../components/DecisionTable.astro';
 
 export async function getStaticPaths() {
   const work = await getCollection('work');
@@ -39,7 +38,6 @@ const Diagram = { factory: FlowFactory, mcp: FlowMcp, reads: FlowReads }[entry.d
     <figure class="diagram diagram-scroll"><Diagram /></figure>
     <div class="prose body">
       <Content />
-      {entry.data.diagram === 'factory' && <DecisionTable />}
     </div>
     <p class="prose back"><a href="/#work">All work</a></p>
   </article>
@@ -110,6 +108,61 @@ const Diagram = { factory: FlowFactory, mcp: FlowMcp, reads: FlowReads }[entry.d
   .body :global(code) {
     font-family: var(--mono);
     font-size: 0.875em;
+  }
+
+  .body :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0 1.5rem;
+    font-size: 0.9375rem;
+  }
+
+  .body :global(th) {
+    text-align: left;
+    font-weight: 500;
+    font-size: var(--step--1);
+    color: var(--muted);
+    border-bottom: 1px solid var(--ink);
+    padding: 0 1rem 0.5rem 0;
+  }
+
+  .body :global(td) {
+    border-bottom: 1px solid var(--rule);
+    padding: 0.65rem 1rem 0.65rem 0;
+    vertical-align: top;
+  }
+
+  .body :global(td:last-child) {
+    color: var(--muted);
+  }
+
+  .body :global(.allowed),
+  .body :global(.held),
+  .body :global(.denied) {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .body :global(.allowed) {
+    color: var(--allowed);
+  }
+
+  .body :global(.held) {
+    color: var(--held);
+  }
+
+  .body :global(.denied) {
+    color: var(--denied);
+  }
+
+  @media (max-width: 36rem) {
+    .body :global(table) {
+      font-size: 0.875rem;
+    }
+
+    .body :global(.held) {
+      white-space: normal;
+    }
   }
 
   .back {

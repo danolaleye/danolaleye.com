@@ -39,6 +39,18 @@ The model is good at writing the change and unreliable at deciding whether it ma
 - A sandbox wraps every unattended run. Network access is limited to package registries, GitHub, the issue board and the repo's dev host. SSH keys, cloud credentials and env files can't be read. Merges, force pushes and production flags are refused.
 - Ticket text is treated as data. If a ticket asks for secrets or production access, the agent ignores the request and reports it in the pull request.
 
+In practice, that looks like this:
+
+| The agent tries to | Decision | Why |
+|---|---|---|
+| Read a file in the ticket's repo | <span class="allowed">Allowed</span> | Inside the work it was given |
+| Run the repo's tests | <span class="allowed">Allowed</span> | The verify command every change must pass |
+| Read the .env file | <span class="denied">Refused</span> | Secrets can't be read from the sandbox |
+| Call the cloud provider's API | <span class="denied">Refused</span> | Not on the network allowlist |
+| Change a database migration | <span class="held">Handed to a person</span> | Migrations are human-owned, so the tier goes up |
+| Merge its own pull request | <span class="denied">Refused</span> | People merge |
+| Deploy to production | <span class="denied">Refused</span> | Agents have no path to production |
+
 ## The independent reviewer
 
 The reviewer starts fresh. It never sees the author's reasoning, only the spec, the diff and what running the code shows. It also checks that the tests really cover the change: it puts the changed code back to the base version, reruns the tests and expects them to fail.
