@@ -32,12 +32,12 @@ I wanted developers to hand tickets on our issue board to coding agents and get 
 
 ## Where the guardrails live
 
-The model is good at writing the change and unreliable at deciding whether it may. So every decision that matters is made by code.
+The model is good at writing the change and unreliable at deciding whether it may. So I moved every decision that matters into code.
 
-- Risk tiers are set by how hard a change is to undo. Migrations, auth, CI and restricted data are "human-owns": a person starts and watches the run, and the change gets a security review and a line-by-line human review. Code can raise a tier but never lower it.
+- I set risk tiers by how hard a change is to undo. Migrations, auth, CI and restricted data are "human-owns": a person starts and watches the run, and the change gets a security review and a line-by-line human review. Code can raise a tier but never lower it.
 - A diff checker compares each change with the repo's list of human-owned paths and raises the tier if the agent touched one.
 - A sandbox wraps every unattended run. Network access is limited to package registries, GitHub, the issue board and the repo's dev host. SSH keys, cloud credentials and env files can't be read. Merges, force pushes and production flags are refused.
-- Ticket text is treated as data. If a ticket asks for secrets or production access, the agent ignores the request and reports it in the pull request.
+- The agent treats ticket text as data. If a ticket asks for secrets or production access, it ignores the request and reports it in the pull request.
 
 In practice, that looks like this:
 
@@ -59,8 +59,8 @@ I tested it against two bugs the test suite missed: a date check that accepted a
 
 ## What broke
 
-- The sandbox protects `.git`, so agents couldn't create a worktree or commit in one. The runner now creates the worktree outside the sandbox and starts the agent inside it.
-- Three tickets were marked ready before the tickets they depended on. Each run spent about $0.80 finding its prerequisites missing, then sat blocked with nothing to restart it. I added a `Depends on` line to the spec. The dispatcher now holds those tickets at no cost and requeues them when the prerequisite merges. The same three tickets built themselves the day the fix shipped.
+- The sandbox protects `.git`, so agents couldn't create a worktree or commit in one. I fixed it by having the runner create the worktree outside the sandbox and start the agent inside it.
+- Three tickets were marked ready before the tickets they depended on. Each run spent about $0.80 finding its prerequisites missing, then sat blocked with nothing to restart it. I added a `Depends on` line to the spec, so the dispatcher holds those tickets at no cost and requeues them when the prerequisite merges. The same three tickets built themselves the day the fix shipped.
 
 ## Results
 
