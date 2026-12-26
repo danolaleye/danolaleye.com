@@ -159,3 +159,7 @@ Code in posts is simplified and labelled as such. Never paste client code.
 - Posts and case studies are `og:type` article with published time; every page has author and site name.
 - The sitemap carries each post's `updated` (or `published`) date. Set `updated:` in a post's front matter when it changes meaningfully.
 - `pnpm run deploy` ends by pinging IndexNow (Bing and others) with every sitemap URL; the key file is in `public/`. Google uses Search Console instead.
+
+## The 404 page (2026-12-26)
+
+"This page doesn't exist, and my agent refused to make one up." It shows the address the visitor asked for, then what one of Daniel's coding agents would do with it: look it up (not found), guess the closest page (refused: agents don't guess), write a new page (refused: making things up isn't on the allowlist), ask a person (handed to you). Then "Your call": links to the work, the playground, writing and About. The steps land one after another once; static with reduced motion. Marked noindex.

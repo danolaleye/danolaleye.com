@@ -1,20 +1,168 @@
 ---
 import Base from '../layouts/Base.astro';
+
+// What one of my coding agents would do with a request for a page that doesn't exist.
+// The rules are real: in the AI software factory an unclear request gets a question, never a guess.
+type Outcome = 'none' | 'refused' | 'held';
+const steps: { action: string; outcome: Outcome; label: string; why: string }[] = [
+  { action: 'Look for {path} in the sitemap', outcome: 'none', label: 'Not found', why: 'No page, case study or post lives there.' },
+  { action: 'Guess the closest page', outcome: 'refused', label: 'Refused', why: 'Agents don’t guess. An unclear request gets a question back.' },
+  { action: 'Write a new page at {path}', outcome: 'refused', label: 'Refused', why: 'Making things up isn’t on the allowlist.' },
+  { action: 'Ask a person', outcome: 'held', label: 'Handed to you', why: 'This one needs your call.' },
+];
 ---
 
 <Base title="Page not found" noindex>
-  <section class="prose missing">
-    <h1 class="page-title">That page doesn’t exist.</h1>
-    <p>The link may be from the old version of this site. Start from the <a href="/">home page</a>.</p>
+  <section class="missing">
+    <h1 class="page-title">This page doesn’t exist, and my agent refused to make one up.</h1>
+    <p class="lede prose">
+      When a page is missing, the easy move is to guess what you meant. If you’d sent this to one of my coding agents,
+      here’s how it would have gone:
+    </p>
+
+    <ol class="run" aria-label="What the agent did">
+      {
+        steps.map((s, i) => (
+          <li style={`--i: ${i}`}>
+            <span class="action" set:html={s.action.replace('{path}', '<code data-path>this address</code>')} />
+            <span class={`label ${s.outcome}`}>{s.label}</span>
+            <span class="why">{s.why}</span>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="call">
+      <h2>Your call</h2>
+      <ul class="rows">
+        <li>
+          <span class="when">The work</span>
+          <div><a class="what" href="/#work">Selected work</a><p class="detail">AI agents, the guardrails around them, and a database rescue.</p></div>
+        </li>
+        <li>
+          <span class="when">Play</span>
+          <div><a class="what" href="/#guardrails">Try the guardrails</a><p class="detail">Ask for something and watch the rules decide.</p></div>
+        </li>
+        <li>
+          <span class="when">Read</span>
+          <div><a class="what" href="/writing">Writing</a><p class="detail">Notes from building agent systems.</p></div>
+        </li>
+        <li>
+          <span class="when">Me</span>
+          <div><a class="what" href="/about">About</a><p class="detail">Who I am and how to reach me.</p></div>
+        </li>
+      </ul>
+      <p class="muted old">Followed an old link? The site was rebuilt in December 2026, and the old pages are gone.</p>
+    </div>
   </section>
 </Base>
+
+<script>
+  // Show the address the visitor asked for. textContent only, so nothing in the URL is treated as HTML.
+  const path = decodeURIComponent(location.pathname + location.search).slice(0, 80) || '/';
+  document.querySelectorAll<HTMLElement>('[data-path]').forEach((el) => (el.textContent = path));
+</script>
 
 <style>
   .missing {
     padding-top: 0.5rem;
   }
 
-  h1 {
+  .missing h1 {
+    max-width: 22ch;
+  }
+
+  .lede {
+    margin: 1.25rem 0 0;
+    color: var(--muted);
+    font-size: 1.0625rem;
+  }
+
+  .run {
+    list-style: none;
+    margin: 2rem 0 0;
+    padding: 0;
+    border-top: 1px solid var(--ink);
+  }
+
+  .run li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'action label' 'why why';
+    column-gap: 1.5rem;
+    row-gap: 0.2rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .action {
+    grid-area: action;
+    font-weight: 600;
+  }
+
+  .action :global(code) {
+    font-family: var(--mono);
+    font-size: 0.9em;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+  }
+
+  .label {
+    grid-area: label;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .label.none {
+    color: var(--muted);
+  }
+
+  .label.refused {
+    color: var(--denied);
+  }
+
+  .label.held {
+    color: var(--held);
+  }
+
+  .why {
+    grid-area: why;
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  /* One small moment: the steps land one after another, like a run log. */
+  @media (prefers-reduced-motion: no-preference) {
+    .run li {
+      animation: step-in 380ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      animation-delay: calc(200ms + var(--i) * 450ms);
+    }
+
+    @keyframes step-in {
+      from {
+        opacity: 0;
+        transform: translateY(0.3rem);
+      }
+    }
+  }
+
+  .call {
+    margin-top: 3rem;
+  }
+
+  .call h2 {
+    font-size: var(--step-1);
     margin-bottom: 1rem;
+  }
+
+  .old {
+    margin-top: 1.5rem;
+    font-size: 0.875rem;
+  }
+
+  @media (max-width: 36rem) {
+    .call :global(.when) {
+      display: none;
+    }
   }
 </style>
