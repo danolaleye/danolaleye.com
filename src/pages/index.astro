@@ -23,19 +23,19 @@ const roles = [
 const principles = [
   {
     title: 'I design for the day it breaks.',
-    body: 'Two scheduled jobs once refreshed the same rotating vendor token, and the sync kept stopping. I fixed the race with a lock and a token cache, then added a monitor that catches a stalled sync within hours.',
+    body: 'Client sites stay in step with the listing feed through a change feed I built. Each site keeps its own cursor, changes are kept for 72 hours, and a site that falls further behind gets an explicit error instead of silently missing updates.',
   },
   {
     title: 'I measure before I fix.',
-    body: 'When a website platform’s database reads climbed to 2 billion rows a day, I ranked every query by rows read and fixed the worst first. Then I added an alert. Replayed against the history, it would have fired weeks before the outage.',
+    body: 'I was brought in when a website platform’s database reads climbed to 2 billion rows a day. I set up the alert first, then ranked every query by rows read and fixed the worst first. Replayed against the history, the alert would have fired weeks before the outage.',
   },
   {
     title: 'The rules that matter live in the system.',
-    body: 'Our developers hand tickets to coding agents that work on live client platforms. The sandbox refuses merges, production deploys and secret files, and anything hard to undo goes to a person.',
+    body: 'I built the factory that hands tickets to coding agents on live client platforms. Its sandbox refuses merges, production deploys and secret files, and anything hard to undo goes to a person.',
   },
   {
-    title: 'I define done before anyone writes code.',
-    body: 'Six years of writing specs as an analyst taught me to pin down what done looks like before anyone writes code. That’s why every ticket our agents take starts with acceptance criteria and a risk tier.',
+    title: 'I set the contracts before the team builds.',
+    body: 'When I lead developers on a client build, I choose the architecture, break the work into tasks and define the API contracts they build against, then review their code. Six years writing specs as an analyst taught me to pin down what done looks like first.',
   },
   {
     title: 'I leave systems easier to run than I found them.',
@@ -63,8 +63,9 @@ import { homeGraph } from '../lib/seo';
     <p>
       At <a href="https://proofdigital.app">Proof Digital</a>, a startup product studio, I own client platforms from the
       data model to the monitoring. That includes a data platform for a 52-store retail franchise, a farmland deal
-      platform, and a national real-estate listing feed I’ve kept running in production for three and a half years. I
-      lead developers on client builds and work directly with the clients who run their business on what we ship.
+      platform, and a national real-estate listing feed I’ve kept running in production for three and a half years,
+      where I cut search across all of Canada from 56.5 seconds to 193 ms. I lead developers on client builds and work
+      directly with the clients who run their business on what we ship.
     </p>
     <p>
       I design for failure first: two jobs running at once, or a query that’s fine at a thousand rows and costs

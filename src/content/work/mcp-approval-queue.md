@@ -32,7 +32,7 @@ Head office at a 52-store retail franchise wanted to manage staff training by ta
 Before it shipped, the AI security review in our pipeline found two ways around the approval step.
 
 - A crafted course title, with line breaks or invisible text-direction characters, could make the summary describe a different change from the one being approved. Summaries now escape titles and names and cap their length.
-- If an admin edited a course after the AI proposed a change, approving the proposal would quietly overwrite the edit. That's a classic concurrency bug. I fixed it by making the write conditional on the course being unchanged since the proposal, with a test that lands a dashboard save between the approval's read and its write.
+- If an admin edited a course after the AI proposed a change, approving the proposal would quietly overwrite the edit. I fixed it by making the write conditional on the course being unchanged since the proposal, with a test that lands a dashboard save between the approval's read and its write.
 
 ## How it went
 

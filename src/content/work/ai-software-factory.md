@@ -1,6 +1,6 @@
 ---
 title: An AI software factory for a dev team
-summary: I designed and ran the system our developers use to hand tickets to coding agents and get reviewed pull requests back, with no path for an agent to reach production.
+summary: I designed and built the system that hands tickets to coding agents and gets reviewed pull requests back, with no path for an agent to reach production.
 year: 2026
 order: 1
 role: Designed it, built it and runs it; available to the whole company
@@ -47,12 +47,10 @@ In practice, that looks like this:
 
 I wrote the full design first, with the phases, autonomy tiers, verification layers, risks and what to measure. Then I built the core and had it running in production within a week. In its first week it made 49 automated runs across 24 tickets on two live client platforms, a farmland deal platform and a retail data platform. The fastest deploy-and-close step took 51 seconds. It has 314 automated tests, and anyone in the company can use it with nothing to install. No agent merged a pull request or deployed to production.
 
-I tested the reviewer against two bugs the test suite missed: a date check that accepted an invalid leap day, and an auth check that accepted an empty signature. It caught both and marked them as blocking.
+I tested the reviewer against two planted bugs that the test suite missed: a date check that accepted an invalid leap day, and an auth check that accepted an empty signature. It caught both and marked them as blocking.
 
 Two things broke early. The sandbox protects git's own folder, so agents couldn't create a worktree inside it. The runner now creates the worktree first and starts the agent inside it. Tickets marked ready before the work they depended on would also fail and stall, so I added dependencies to the spec, and the dispatcher now holds those tickets until their prerequisites merge.
 
 ## Trade-offs and what's next
 
 Our private repositories are on a GitHub plan without branch protection. For now the sandbox refuses merges, and any push to the main branch that didn't come from a merged pull request pauses the board and raises an alert. The next step is to enforce that on GitHub's side. After that I want to build the hidden test scenarios I've designed. The building agent never sees them, which is what would let the lowest-risk changes ship on verification alone.
-
-What I'd tell another engineer: let the agent write the change, and let the system decide whether it's allowed to.
