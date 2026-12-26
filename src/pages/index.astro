@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import Console from '../components/Console.astro';
 import FlowFactory from '../components/FlowFactory.astro';
 import FlowMcp from '../components/FlowMcp.astro';
 import { getCollection } from 'astro:content';
@@ -36,16 +35,22 @@ const products = [
 ---
 
 <Base>
-  <Console />
-
-  <section class="block intro prose" aria-label="Introduction">
+  <section class="about prose" aria-label="About">
     <p>
-      I’ve shipped production systems for six years, front end and back end, for a 52-store retail franchise,
-      real-estate brokerages, a farmland deal platform and a recruiting firm.
+      I’m a full-stack engineer with six years of shipping production systems. Since 2022 I’ve been at
+      <a href="https://proofdigital.app">Proof Digital</a>, a startup product studio, where I design, build and run
+      client platforms end to end: a data platform for a 52-store retail franchise, a national real-estate listing
+      feed, a farmland deal platform and tools for a recruiting firm.
     </p>
     <p>
-      At <a href="https://proofdigital.app">Proof Digital</a> I design, build and run client platforms end to end.
-      Lately that means letting AI agents do real work on live systems, with the limits written in code.
+      Lately most of my work is letting AI agents do real jobs on live systems. I built the software factory our
+      developers use to hand tickets to coding agents, and an MCP server that lets a franchise’s head office manage
+      staff training through Claude. In both, the rules about what an agent may do live in code, and anything hard to
+      undo waits for a person.
+    </p>
+    <p>
+      Before software I spent six years as a business analyst at an investment bank. I still start every project by
+      asking who will use it and what happens when it goes wrong.
     </p>
   </section>
 
@@ -143,10 +148,13 @@ const products = [
 </Base>
 
 <style>
-  .intro {
-    font-size: var(--step-1);
-    line-height: 1.55;
-    padding-top: 3.5rem;
+  .about {
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+
+  .about a {
+    font-weight: 600;
   }
 
   .projects {
@@ -156,10 +164,9 @@ const products = [
 
   .diagram {
     display: block;
-    padding: clamp(1.25rem, 3vw, 2rem);
-    background: var(--raised);
-    border: 1px solid var(--rule);
-    border-radius: 12px;
+    padding: clamp(1rem, 2.5vw, 1.75rem) 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
     margin-bottom: 1.5rem;
   }
 

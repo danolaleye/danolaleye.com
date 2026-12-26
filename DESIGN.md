@@ -71,3 +71,11 @@ First version was a single narrow column with a plain table; on wide screens a t
 
 - **Inspection light.** A faint dot grid and soft glow follow the pointer, like a lamp over a blueprint. Desktop with a mouse or trackpad only; off with reduced motion. (Prompted by Brittany Chiang's cursor spotlight, reworked to fit the subject.)
 - **Diagrams run once on scroll.** In the factory, a ticket lights each step, the blocked line to production flashes red as it passes the agent, and Dev ends green. In the MCP diagram, a read goes straight to the records, then a write holds amber at the approval queue before it reaches them. Static without JavaScript or with reduced motion.
+
+## Revision 4 (2026-12-25): solid, less "AI startup"
+
+Daniel liked the layout but flagged the dark console as generic AI-site styling (terminal panel, pill badges, dot legend, ticking feed). Changes:
+- Console removed from the home page. Its idea moved to the factory case study as a static table in the site's own type (what the agent tries, the decision, why).
+- The right column now opens with three paragraphs about the work, as Brittany Chiang's does.
+- The name is the headline, bold sans; title under it; the positioning line is a short muted subtitle. The serif display face is gone.
+- Diagrams sit between hairlines instead of in floating rounded cards.

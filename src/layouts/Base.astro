@@ -1,6 +1,5 @@
 ---
 import '@fontsource-variable/public-sans';
-import '@fontsource-variable/newsreader/opsz.css';
 import '@fontsource/ibm-plex-mono/400.css';
 import '../styles/global.css';
 import { getCollection } from 'astro:content';
@@ -49,13 +48,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <div class="frame">
       <aside class="identity">
         <div class="identity-top">
-          <a class="name" href="/">Daniel Olaleye</a>
-          <p class="role">Senior software engineer in Ottawa</p>
           {isHome ? (
-            <h1 class="claim">I build AI agent systems and make them safe to run.</h1>
+            <h1 class="name"><a href="/">Daniel Olaleye</a></h1>
           ) : (
-            <p class="claim">I build AI agent systems and make them safe to run.</p>
+            <p class="name"><a href="/">Daniel Olaleye</a></p>
           )}
+          <p class="role">Senior Software Engineer</p>
+          <p class="claim">I build AI agent systems and make them safe to run.</p>
           <nav aria-label="Main">
             <ul>
               {
@@ -150,26 +149,29 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   }
 
   .name {
-    font-weight: 600;
+    margin: 0;
+    font-size: clamp(2.25rem, 3.6vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+
+  .name a {
     text-decoration: none;
-    font-size: var(--step-0);
   }
 
   .role {
-    color: var(--muted);
-    margin: 0.15rem 0 0;
+    margin: 0.75rem 0 0;
+    font-size: var(--step-1);
+    font-weight: 500;
+    letter-spacing: -0.01em;
   }
 
   .claim {
-    font-family: var(--serif);
-    font-weight: 450;
-    font-size: var(--display);
-    line-height: 1.06;
-    letter-spacing: -0.02em;
-    font-optical-sizing: auto;
-    margin: 2rem 0 0;
-    max-width: 13ch;
-    text-wrap: balance;
+    margin: 1rem 0 0;
+    max-width: 24ch;
+    color: var(--muted);
+    line-height: 1.5;
   }
 
   nav ul,

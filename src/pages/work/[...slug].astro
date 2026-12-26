@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 import FlowFactory from '../../components/FlowFactory.astro';
 import FlowMcp from '../../components/FlowMcp.astro';
+import DecisionTable from '../../components/DecisionTable.astro';
 
 export async function getStaticPaths() {
   const work = await getCollection('work');
@@ -37,6 +38,7 @@ const Diagram = { factory: FlowFactory, mcp: FlowMcp }[entry.data.diagram];
     <figure class="diagram diagram-scroll"><Diagram /></figure>
     <div class="prose body">
       <Content />
+      {entry.data.diagram === 'factory' && <DecisionTable />}
     </div>
     <p class="prose back"><a href="/#work">All work</a></p>
   </article>
@@ -49,10 +51,9 @@ const Diagram = { factory: FlowFactory, mcp: FlowMcp }[entry.data.diagram];
 
   .diagram {
     margin: 3rem 0 0;
-    padding: clamp(1.25rem, 3vw, 2rem);
-    background: var(--raised);
-    border: 1px solid var(--rule);
-    border-radius: 12px;
+    padding: clamp(1rem, 2.5vw, 1.75rem) 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
   }
 
   .summary {
