@@ -2,7 +2,7 @@
 title: Letting AI act without letting it act alone
 summary: What I learned putting an AI in front of a system 52 stores use every day. Let it read, make every write wait for a person, and look hard at what that person sees.
 published: 2026-12-26
-draft: true
+draft: false
 ---
 
 Head office at a 52-store retail franchise wanted to manage staff training by talking to Claude. They wanted to type something like "assign the probation quiz to the new staff at this store, due Friday" and have it happen.

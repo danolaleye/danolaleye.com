@@ -7,8 +7,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "deploy": "astro build && wrangler pages deploy dist --project-name danolaleye --branch main",
-    "test": "vitest run"
+    "deploy": "node scripts/og.mjs && astro build && wrangler pages deploy dist --project-name danolaleye --branch main",
+    "test": "vitest run",
+    "og": "node scripts/og.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "4.0.20",

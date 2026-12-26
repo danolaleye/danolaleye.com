@@ -1,32 +1,40 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { getCollection } from 'astro:content';
+import { publishedPosts, readingMinutes, formatShortDate } from '../../lib/posts';
 
-const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.published.valueOf() - a.data.published.valueOf(),
-);
-const fmt = new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: 'long', day: 'numeric' });
+const posts = await publishedPosts();
+const years = [...new Set(posts.map((p) => p.data.published.getUTCFullYear()))];
 ---
 
 <Base title="Writing" description="Posts by Daniel Olaleye on AI agents, guardrails and production systems.">
   <section class="list">
     <h1 class="page-title">Writing</h1>
+    <p class="intro prose muted">
+      Notes from building AI agent systems and the guardrails around them, written up after the work ships. Follow along
+      with the <a href="/rss.xml">RSS feed</a>.
+    </p>
     {
-      posts.length === 0 ? (
-        <p class="muted prose">No posts yet.</p>
-      ) : (
-        <ul class="rows">
-          {posts.map((post) => (
-            <li>
-              <a class="title" href={`/writing/${post.id}`}>
-                {post.data.title}
-              </a>
-              <span class="year">{fmt.format(post.data.published)}</span>
-              <p class="line">{post.data.summary}</p>
-            </li>
-          ))}
-        </ul>
-      )
+      years.map((year) => (
+        <section class="year" aria-labelledby={`y${year}`}>
+          <h2 id={`y${year}`}>{year}</h2>
+          <ul class="rows">
+            {posts
+              .filter((p) => p.data.published.getUTCFullYear() === year)
+              .map((post) => (
+                <li>
+                  <span class="when">{formatShortDate(post.data.published)}</span>
+                  <div>
+                    <a class="what" href={`/writing/${post.id}`}>
+                      {post.data.title}
+                    </a>
+                    <p class="detail">{post.data.summary}</p>
+                    <p class="meta">{readingMinutes(post.body)} min read</p>
+                  </div>
+                </li>
+              ))}
+          </ul>
+        </section>
+      ))
     }
   </section>
 </Base>
@@ -36,7 +44,23 @@ const fmt = new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: 'long', d
     padding-top: 0.5rem;
   }
 
-  h1 {
-    margin-bottom: 2rem;
+  .intro {
+    margin: 1rem 0 0;
+  }
+
+  .year {
+    margin-top: 3rem;
+  }
+
+  .year h2 {
+    font-size: var(--step-0);
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+
+  .meta {
+    margin: 0.35rem 0 0;
+    font-size: 0.875rem;
+    color: var(--muted);
   }
 </style>
