@@ -3,6 +3,7 @@ import '@fontsource-variable/public-sans';
 import '@fontsource/ibm-plex-mono/400.css';
 import '../styles/global.css';
 import { getCollection } from 'astro:content';
+import { now } from '../lib/now';
 
 interface Props {
   title?: string;
@@ -19,7 +20,7 @@ const {
 const fullTitle = title ? `${title} | Daniel Olaleye` : 'Daniel Olaleye, software engineer';
 const posts = await getCollection('writing', ({ data }) => !data.draft);
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const isHome = path === '/' || path === '/index';
+const isHome = Astro.url.pathname.replace(/(index)?(\.html)?$/, '') === '/';
 const nav = [
   { href: '/#work', label: 'Work', active: path.startsWith('/work'), section: 'work' },
   ...(isHome ? [{ href: '/#experience', label: 'Experience', active: false, section: 'experience' }] : []),
@@ -66,6 +67,7 @@ const ogImage = new URL(image, Astro.site);
           )}
           <p class="role">Senior Software Engineer</p>
           <p class="claim">I build AI agent systems and make them safe to run.</p>
+          <p class="now"><span>Now, {now.month}.</span> {now.text}</p>
           <nav aria-label="Main">
             <ul>
               {
@@ -197,6 +199,19 @@ const ogImage = new URL(image, Astro.site);
     font-size: var(--step-1);
     font-weight: 500;
     letter-spacing: -0.01em;
+  }
+
+  .now {
+    margin: 1.25rem 0 0;
+    max-width: 30ch;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .now span {
+    color: var(--ink);
+    font-weight: 600;
   }
 
   .claim {

@@ -96,3 +96,12 @@ Daniel liked the layout but flagged the dark console as generic AI-site styling 
 - Dates are calendar days formatted in UTC so they never slip a day.
 - `pnpm og` renders a share image for every case study and published post; `pnpm run deploy` runs it first.
 - To publish a post: add `src/content/writing/<slug>.md` with title, summary, published and `draft: false`, then `pnpm run deploy`.
+
+## Revision 7 (2026-12-26): rhythm and landmarks
+
+- Fixed: on phones the diagrams widened the whole column (grid item min-width); they now scroll inside their frame, with a fade on the right edge.
+- One featured project (the factory, with its diagram); the other case studies are compact entries. Diagrams for those live on their own pages.
+- The playground moved up, straight after the work.
+- The "Now" line moved to the sidebar; edit `src/lib/now.ts` monthly.
+- Section headings are stronger: ink, larger, with a rule under them, and no doubled line beneath.
+- Home detection fixed, so the Work and Experience links follow the scroll on the home page.

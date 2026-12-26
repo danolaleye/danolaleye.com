@@ -47,24 +47,21 @@ const products = [
       taught myself to code while working in accounts receivable at CRH Canada. Outside work, you’ll usually find me
       halfway through a DIY project, planning my next trip to Japan, or spending time with my wife and our two daughters.
     </p>
-    <p class="now">
-      <span class="now-when">Now, December 2026.</span> Running the AI software factory on our client platforms and adding
-      to its guardrails. Outside work I’m learning Go and starting an open-source authorization gateway for AI agents,
-      which I’ll write about here. My <a href="/Daniel-Olaleye-Resume.pdf">resume</a> is here as a PDF.
-    </p>
   </section>
 
   <section class="block" id="work" aria-labelledby="work-heading">
     <h2 id="work-heading">Selected work</h2>
     <div class="projects">
       {
-        work.map((item) => {
+        work.map((item, i) => {
           const Diagram = diagrams[item.data.diagram];
           return (
-            <article class="project">
-              <a class="diagram diagram-scroll" href={`/work/${item.id}`} tabindex="-1" aria-hidden="true">
-                <Diagram />
-              </a>
+            <article class={i === 0 ? 'project featured' : 'project compact'}>
+              {i === 0 && (
+                <a class="diagram diagram-scroll" href={`/work/${item.id}`} tabindex="-1" aria-hidden="true">
+                  <Diagram />
+                </a>
+              )}
               <h3>
                 <a href={`/work/${item.id}`}>{item.data.title}</a>
               </h3>
@@ -74,11 +71,24 @@ const products = [
                   <li>{f}</li>
                 ))}
               </ul>
+              {i > 0 && (
+                <a class="read" href={`/work/${item.id}`}>
+                  Read the case study
+                </a>
+              )}
             </article>
           );
         })
       }
     </div>
+  </section>
+
+  <section class="block" id="guardrails" aria-labelledby="pg-heading">
+    <h2 id="pg-heading">Try the guardrails</h2>
+    <p class="prose pg-intro">
+      Pick who is asking and type what it wants to do. The rules decide, in order, and anything they don’t allow is refused.
+    </p>
+    <Playground />
   </section>
 
   {
@@ -102,13 +112,6 @@ const products = [
     )
   }
 
-  <section class="block" id="guardrails" aria-labelledby="pg-heading">
-    <h2 id="pg-heading">Try the guardrails</h2>
-    <p class="prose pg-intro">
-      Pick who is asking and type what it wants to do. The rules decide, in order, and anything they don’t allow is refused.
-    </p>
-    <Playground />
-  </section>
 
   <section class="block" id="experience" aria-labelledby="exp-heading">
     <h2 id="exp-heading">Experience</h2>
@@ -165,23 +168,41 @@ const products = [
     font-weight: 600;
   }
 
-  .now {
-    margin-top: 2rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--rule);
-    font-size: 1rem;
-    color: var(--muted);
-  }
 
-  .now-when {
-    color: var(--ink);
-    font-weight: 600;
-  }
 
   .projects {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 4.5rem;
+    gap: 3.5rem;
+  }
+
+  .project.featured .diagram {
+    border-top: 0;
+    padding-top: 0.5rem;
+  }
+
+  .project.compact {
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .project.compact + .project.compact {
+    margin-top: -1rem;
+  }
+
+  .project.compact h3 {
+    font-size: var(--step-1);
+  }
+
+  .project.compact .facts {
+    margin-top: 1rem;
+  }
+
+  .read {
+    display: inline-block;
+    margin-top: 1rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
   }
 
   .project {
