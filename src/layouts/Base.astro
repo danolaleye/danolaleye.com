@@ -24,7 +24,7 @@ const {
   type = 'website',
   published,
   noindex = false,
-  description = 'Daniel Olaleye is a senior software engineer in Ottawa who builds AI agent systems and makes them safe to run.',
+  description = 'Daniel Olaleye is a senior software engineer in Ottawa who builds and runs production systems, and makes AI agents safe to work on them.',
 } = Astro.props;
 
 const fullTitle = title ? `${title} | Daniel Olaleye` : 'Daniel Olaleye, software engineer';
@@ -83,7 +83,7 @@ const ogImage = new URL(image, Astro.site);
             <p class="name"><a href="/">Daniel Olaleye</a></p>
           )}
           <p class="role">Senior Software Engineer</p>
-          <p class="claim">I build AI agent systems and make them safe to run.</p>
+          <p class="claim">I build and run production systems, and make AI agents safe to work on them.</p>
           <p class="now"><span>Now, {now.month}.</span> {now.text}</p>
           <nav aria-label="Main">
             <ul>

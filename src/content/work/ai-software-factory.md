@@ -11,9 +11,9 @@ stack:
   - GitHub Actions and webhooks
   - OAuth 2.0 with PKCE
 facts:
-  - 49 automated runs across 24 tickets in its first week
-  - 314 automated tests
-  - No agent merged a pull request or deployed to production
+  - Designed, built and in production in one week
+  - Working on two live client platforms, with 314 automated tests
+  - No agent has merged a pull request or deployed to production
 diagram: factory
 ---
 

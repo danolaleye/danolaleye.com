@@ -2,7 +2,7 @@
 title: Letting Claude manage staff training for a 52-store franchise
 summary: I designed how head office manages staff training through Claude. The AI reads what it needs, and every change it wants to make waits for an admin.
 year: 2026
-order: 2
+order: 3
 role: Designed and built the server, the sign-in and the approval queue
 stack:
   - MCP (Model Context Protocol)
@@ -10,9 +10,9 @@ stack:
   - D1
   - OAuth 2.0 with Clerk
 facts:
-  - "14 tools: 9 read, 4 write, 1 who-am-I"
-  - Shipped in four days
-  - Two bypasses found by AI security review, both closed before launch
+  - Head office of a 52-store franchise manages training through Claude
+  - Every change the AI proposes waits for an admin
+  - Two bypasses found in security review and closed before launch
 diagram: mcp
 ---
 

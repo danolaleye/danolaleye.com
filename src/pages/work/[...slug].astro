@@ -12,7 +12,7 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
-const Diagram = { factory: FlowFactory, mcp: FlowMcp, reads: FlowReads }[entry.data.diagram];
+const Diagram = entry.data.diagram ? { factory: FlowFactory, mcp: FlowMcp, reads: FlowReads }[entry.data.diagram] : null;
 import { caseStudyGraph } from '../../lib/seo';
 ---
 
@@ -42,7 +42,7 @@ import { caseStudyGraph } from '../../lib/seo';
         </div>
       </dl>
     </header>
-    <figure class="diagram diagram-scroll"><Diagram /></figure>
+    {Diagram && <figure class="diagram diagram-scroll"><Diagram /></figure>}
     <div class="prose body">
       <Content />
     </div>

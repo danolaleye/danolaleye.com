@@ -99,10 +99,10 @@ import { homeGraph } from '../lib/seo';
     <div class="projects">
       {
         work.map((item, i) => {
-          const Diagram = diagrams[item.data.diagram];
+          const Diagram = item.data.diagram ? diagrams[item.data.diagram] : null;
           return (
             <article class={i === 0 ? 'project featured' : 'project compact'}>
-              {i === 0 && (
+              {i === 0 && Diagram && (
                 <a class="diagram diagram-scroll" href={`/work/${item.id}`} tabindex="-1" aria-hidden="true">
                   <Diagram />
                 </a>
