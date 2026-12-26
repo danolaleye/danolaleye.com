@@ -38,7 +38,7 @@ Database reads had grown from about 600 million rows a day in mid-October to abo
 
 ## How it went
 
-In the 142 hours after the fix, the alert stayed quiet. Along the way I cut the test suite from 10 minutes to about 80 seconds. Booting a fresh Workers runtime for every test file was 94% of the run, so I made each test worker reuse one runtime.
+Reads came back under the ceiling, and the alert has stayed quiet since the fix. Along the way I cut the test suite from 10 minutes to about 80 seconds. Booting a fresh Workers runtime for every test file was 94% of the run, so I made each test worker reuse one runtime.
 
 ## What I'd add next
 
