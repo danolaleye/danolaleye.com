@@ -1,0 +1,121 @@
+---
+import Base from '../layouts/Base.astro';
+import DecisionLog from '../components/DecisionLog.astro';
+import { getCollection } from 'astro:content';
+
+const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.published.valueOf() - a.data.published.valueOf(),
+);
+
+const products = [
+  {
+    name: 'FlowBudd',
+    href: 'https://flowbudd.com',
+    line: 'Church management for Canadian churches: giving, volunteer scheduling, check-in and messaging, with AI behind a gateway that guards against prompt injection.',
+    since: 2025,
+  },
+  {
+    name: 'Halekin',
+    href: 'https://halekin.com',
+    line: 'Weekly companion visits for older adults in Ontario, in English and French. Its AI features redact personal details and are tested against a golden set.',
+    since: 2026,
+  },
+];
+---
+
+<Base>
+  <section class="hero">
+    <h1>I build AI agent systems and make them safe to run.</h1>
+    <DecisionLog />
+  </section>
+
+  <section class="section prose intro">
+    <p>
+      I’m a senior software engineer in Ottawa. I’ve shipped production systems for six years, front end and back
+      end, for a retail chain, real-estate brokerages, a farmland deal platform and a recruiting firm.
+    </p>
+    <p>
+      At <a href="https://proofdigital.app">Proof Digital</a> I design, build and run client platforms end to end.
+      Lately that means letting AI agents do real work on live systems, with the limits written in code.
+    </p>
+  </section>
+
+  <section class="section" id="work" aria-labelledby="work-heading">
+    <h2 id="work-heading">Selected work</h2>
+    <ul class="entries">
+      {
+        work.map((item) => (
+          <li>
+            <a class="title" href={`/work/${item.id}`}>
+              {item.data.title}
+            </a>
+            <span class="year">{item.data.year}</span>
+            <p class="line">{item.data.summary}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  {
+    posts.length > 0 && (
+      <section class="section" aria-labelledby="writing-heading">
+        <h2 id="writing-heading">Writing</h2>
+        <ul class="entries">
+          {posts.slice(0, 3).map((post) => (
+            <li>
+              <a class="title" href={`/writing/${post.id}`}>
+                {post.data.title}
+              </a>
+              <span class="year">{post.data.published.getFullYear()}</span>
+              <p class="line">{post.data.summary}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <section class="section" aria-labelledby="products-heading">
+    <h2 id="products-heading">Things I run</h2>
+    <p class="muted prose">Two products I built and operate on my own time. Both take real payments.</p>
+    <ul class="entries">
+      {
+        products.map((p) => (
+          <li>
+            <a class="title" href={p.href}>
+              {p.name}
+            </a>
+            <span class="year">since {p.since}</span>
+            <p class="line">{p.line}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="section prose" aria-labelledby="contact-heading">
+    <h2 id="contact-heading">Get in touch</h2>
+    <p>
+      If you’re putting agents in front of real data and want someone who has done it, email me at
+      <a href="mailto:danolaleye@gmail.com">danolaleye@gmail.com</a>. I’m also on
+      <a href="https://www.linkedin.com/in/dan-olaleye">LinkedIn</a>.
+    </p>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding-top: clamp(2rem, 8vw, 5rem);
+  }
+
+  .hero h1 {
+    max-width: 16ch;
+  }
+
+  .intro {
+    font-size: var(--step-1);
+    line-height: 1.55;
+  }
+</style>

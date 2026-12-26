@@ -1,0 +1,123 @@
+---
+import '@fontsource-variable/public-sans';
+import '@fontsource/ibm-plex-mono/400.css';
+import '../styles/global.css';
+import { getCollection } from 'astro:content';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'Daniel Olaleye is a senior software engineer in Ottawa who builds AI agent systems and makes them safe to run.',
+} = Astro.props;
+
+const fullTitle = title ? `${title} | Daniel Olaleye` : 'Daniel Olaleye, software engineer';
+const posts = await getCollection('writing', ({ data }) => !data.draft);
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const nav = [
+  { href: '/#work', label: 'Work', match: '/work' },
+  ...(posts.length ? [{ href: '/writing', label: 'Writing', match: '/writing' }] : []),
+  { href: '/about', label: 'About', match: '/about' },
+];
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#f3f5f6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1a1f25" media="(prefers-color-scheme: dark)" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="page">
+      <header class="site-header">
+        <a class="name" href="/" aria-current={path === '/' ? 'page' : undefined}>Daniel Olaleye</a>
+        <nav aria-label="Main">
+          {
+            nav.map((item) => (
+              <a href={item.href} aria-current={path.startsWith(item.match) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            ))
+          }
+        </nav>
+      </header>
+      <main id="main">
+        <slot />
+      </main>
+      <footer class="site-footer">
+        <p>
+          <a href="mailto:danolaleye@gmail.com">danolaleye@gmail.com</a>
+          <a href="https://www.linkedin.com/in/dan-olaleye">LinkedIn</a>
+          <a href="https://github.com/danolaleye">GitHub</a>
+        </p>
+        <p class="muted">Ottawa, Canada</p>
+      </footer>
+    </div>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    padding: 1.75rem 0;
+  }
+
+  .name {
+    font-weight: 620;
+    text-decoration: none;
+  }
+
+  nav {
+    display: flex;
+    gap: 1.25rem;
+  }
+
+  nav a {
+    text-decoration: none;
+    color: var(--muted);
+  }
+
+  nav a:hover,
+  nav a[aria-current='page'] {
+    color: var(--ink);
+  }
+
+  main {
+    padding-bottom: 5rem;
+  }
+
+  .site-footer {
+    border-top: 1px solid var(--rule);
+    padding: 1.5rem 0 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+  }
+
+  .site-footer p {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+  }
+</style>

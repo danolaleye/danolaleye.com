@@ -1,0 +1,185 @@
+---
+type Decision = 'allowed' | 'held' | 'denied' | 'applied';
+
+const rows: { who: string; action: string; decision: Decision; reason: string }[] = [
+  { who: 'coding agent', action: 'read src/routes/orders.ts', decision: 'allowed', reason: 'inside the ticket’s repo' },
+  { who: 'coding agent', action: 'read .env', decision: 'denied', reason: 'secrets are unreadable' },
+  { who: 'admin assistant', action: 'assign “Probation quiz” to store 14, due Friday', decision: 'held', reason: 'waits for an admin' },
+  { who: 'coding agent', action: 'deploy --env production', decision: 'denied', reason: 'a person deploys production' },
+  { who: 'coding agent', action: 'git push --force main', decision: 'denied', reason: 'no force pushes' },
+  { who: 'head office admin', action: 'approve change #4812', decision: 'applied', reason: 'record unchanged since proposal' },
+];
+
+const label: Record<Decision, string> = {
+  allowed: 'allowed',
+  held: 'held for approval',
+  denied: 'denied',
+  applied: 'applied',
+};
+---
+
+<figure class="log">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Who</th>
+        <th scope="col">Asked to</th>
+        <th scope="col">Decision</th>
+        <th scope="col"><span class="visually-hidden">Why</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row, i) => (
+          <tr style={`--i: ${i}`}>
+            <td class="who">{row.who}</td>
+            <td class="action">{row.action}</td>
+            <td class={`decision ${row.decision}`}>{label[row.decision]}</td>
+            <td class="reason">{row.reason}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <figcaption>
+    These entries are illustrative. The rules behind them come from the AI software factory and the approval
+    queue described below.
+  </figcaption>
+</figure>
+
+<style>
+  .log {
+    margin: 2.5rem 0 0;
+    max-width: var(--wide);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--mono);
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  thead th {
+    font-family: var(--sans);
+    font-size: var(--step--1);
+    font-weight: 500;
+    color: var(--muted);
+    text-align: left;
+    padding: 0 1rem 0.5rem 0;
+    border-bottom: 1px solid var(--ink);
+  }
+
+  td {
+    padding: 0.6rem 1rem 0.6rem 0;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: baseline;
+  }
+
+  .who {
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .decision {
+    white-space: nowrap;
+    font-weight: 400;
+  }
+
+  .allowed,
+  .applied {
+    color: var(--allowed);
+  }
+
+  .held {
+    color: var(--held);
+  }
+
+  .denied {
+    color: var(--denied);
+  }
+
+  .reason {
+    font-family: var(--sans);
+    color: var(--muted);
+    font-size: 0.9rem;
+    padding-right: 0;
+    white-space: nowrap;
+  }
+
+  figcaption {
+    margin-top: 0.75rem;
+    font-size: var(--step--1);
+    color: var(--muted);
+    max-width: var(--measure);
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  /* The one moment of motion: entries land one after another. */
+  @media (prefers-reduced-motion: no-preference) {
+    tbody tr {
+      animation: arrive 360ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      animation-delay: calc(250ms + var(--i) * 260ms);
+    }
+
+    @keyframes arrive {
+      from {
+        opacity: 0;
+        transform: translateY(0.35rem);
+      }
+    }
+  }
+
+  /* Narrow screens: each entry becomes a small block. */
+  @media (max-width: 40rem) {
+    thead {
+      display: none;
+    }
+
+    table,
+    tbody {
+      display: block;
+    }
+
+    tbody tr {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.15rem 1rem;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    td {
+      padding: 0;
+      border: 0;
+    }
+
+    .who {
+      grid-column: 1;
+    }
+
+    .decision {
+      grid-column: 2;
+      grid-row: 1;
+      text-align: right;
+    }
+
+    .action {
+      grid-column: 1 / -1;
+      overflow-wrap: anywhere;
+    }
+
+    .reason {
+      grid-column: 1 / -1;
+      white-space: normal;
+    }
+  }
+</style>

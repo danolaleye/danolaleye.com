@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import { existsSync } from 'node:fs';
+
+const hasPhoto = existsSync(new URL('../../public/daniel.jpg', import.meta.url));
+
+const roles = [
+  { title: 'Full-Stack Software Engineer', org: 'Proof Digital', years: '2022 to now' },
+  { title: 'Full-Stack Developer', org: 'Applauz Recognition', years: '2021 to 2022' },
+  { title: 'Full-Stack Developer', org: 'World-Wide College Tours', years: '2021' },
+  { title: 'Web Developer', org: 'GCMSMate', years: '2020 to 2021' },
+  { title: 'Lead Business Analyst', org: 'Chapel Hill Denham, Lagos', years: '2012 to 2018' },
+];
+---
+
+<Base title="About" description="About Daniel Olaleye, senior software engineer in Ottawa.">
+  <article class="about">
+    <div class="intro">
+      {hasPhoto && <img class="photo" src="/daniel.jpg" alt="Daniel Olaleye" width="160" height="200" />}
+      <div class="prose">
+        <h1>About</h1>
+        <p>
+          I’ve written software for a living since 2020, front end and back end. Since 2022 I’ve been at Proof
+          Digital, a startup product studio in Saskatoon, working remotely from Ottawa. I design, build and run client
+          platforms end to end: the data model, the APIs and sync jobs, the dashboards, the deployment, and the
+          monitoring that tells me when something breaks. I also lead developers on client builds.
+        </p>
+        <p>
+          Before software I spent six years as a business analyst at an investment bank in Lagos, writing specs and
+          working between the people who needed software and the people building it. I still start with what the
+          person using it needs and what happens if it goes wrong.
+        </p>
+        <p>
+          Since 2025 I’ve written most of my code alongside AI coding agents. That’s where my interest in guardrails
+          comes from. An agent is good at writing the change and unreliable at deciding whether it’s allowed to, so I
+          put those decisions in code and keep a person on anything that’s hard to undo.
+        </p>
+      </div>
+    </div>
+
+    <section class="section" aria-labelledby="roles-heading">
+      <h2 id="roles-heading">Where I’ve worked</h2>
+      <ul class="entries">
+        {
+          roles.map((r) => (
+            <li>
+              <span class="title">{r.title}</span>
+              <span class="year">{r.years}</span>
+              <p class="line">{r.org}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="section prose" aria-labelledby="stack-heading">
+      <h2 id="stack-heading">What I work with</h2>
+      <p>
+        TypeScript and Node.js most days, with React on the front end. Serverless on Cloudflare (Workers, D1, R2,
+        Queues) and AWS. PostgreSQL, SQLite and MongoDB. Claude and OpenAI models with tool use, MCP, and Claude Code
+        for agents. Go and Python when the job calls for them.
+      </p>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .about {
+    padding-top: clamp(1.5rem, 6vw, 4rem);
+  }
+
+  .intro {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .intro h1 {
+    margin-bottom: 1.5rem;
+  }
+
+  .photo {
+    width: 160px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 4px;
+    filter: grayscale(0.15);
+  }
+
+  @media (min-width: 52rem) {
+    .intro:has(.photo) {
+      grid-template-columns: 160px 1fr;
+      gap: 3rem;
+    }
+
+    .photo {
+      margin-top: 0.5rem;
+    }
+  }
+</style>

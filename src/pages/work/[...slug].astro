@@ -1,0 +1,104 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const work = await getCollection('work');
+  return work.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<Base title={entry.data.title} description={entry.data.summary}>
+  <article class="case">
+    <header class="prose">
+      <h1>{entry.data.title}</h1>
+      <p class="summary">{entry.data.summary}</p>
+      <dl class="facts">
+        <div>
+          <dt>Role</dt>
+          <dd>{entry.data.role}</dd>
+        </div>
+        <div>
+          <dt>Year</dt>
+          <dd>{entry.data.year}</dd>
+        </div>
+        <div>
+          <dt>Built with</dt>
+          <dd>{entry.data.stack.join(', ')}</dd>
+        </div>
+      </dl>
+    </header>
+    <div class="prose body">
+      <Content />
+    </div>
+    <p class="prose back"><a href="/#work">All work</a></p>
+  </article>
+</Base>
+
+<style>
+  .case {
+    padding-top: clamp(1.5rem, 6vw, 4rem);
+  }
+
+  .summary {
+    font-size: var(--step-1);
+    color: var(--muted);
+    margin-top: 1rem;
+  }
+
+  .facts {
+    margin: 2rem 0 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .facts div {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    gap: 1rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .facts dt {
+    color: var(--muted);
+  }
+
+  .facts dd {
+    margin: 0;
+  }
+
+  .body {
+    margin-top: 3rem;
+  }
+
+  .body :global(h2) {
+    font-size: var(--step-1);
+    letter-spacing: -0.01em;
+    margin: 2.5rem 0 0.75rem;
+  }
+
+  .body :global(ul) {
+    padding-left: 1.1rem;
+    margin: 0 0 1em;
+  }
+
+  .body :global(li) {
+    margin-bottom: 0.4em;
+  }
+
+  .body :global(li::marker) {
+    color: var(--muted);
+  }
+
+  .body :global(code) {
+    font-family: var(--mono);
+    font-size: 0.875em;
+  }
+
+  .back {
+    margin-top: 3rem;
+  }
+</style>

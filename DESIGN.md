@@ -1,0 +1,60 @@
+# Design notes
+
+## Brief
+
+Personal site for Daniel Olaleye, senior software engineer in Ottawa. Positioning: builds AI agent systems and makes them safe to run. Audience: hiring managers and engineers at companies putting agents into production. The site's job: in one screen, show what he does and that he's done it for real; then let a reader go deep on two case studies.
+
+## The one memorable thing
+
+The home page opens with a **decision log**: a short run of agent actions and what the guardrails decided (allowed, held for approval, denied, applied). It is the subject itself, not a decoration. Everything else is quiet.
+
+## Tokens
+
+| Name | Light | Dark | Use |
+|---|---|---|---|
+| paper | #F3F5F6 | #1A1F25 | page background (cool, not cream) |
+| ink | #18212B | #E4E8EC | text, links, headings |
+| muted | #586371 | #9BA6B2 | secondary text, captions |
+| rule | #D3D9DF | #323A44 | table lines, underlines |
+| allowed | #2C6A4D | #73C29C | decision: allowed / applied |
+| held | #8F620E | #E2B35A | decision: held for approval |
+| denied | #A1372E | #EF8C82 | decision: denied |
+
+Colour means one thing on this site: a decision. Links are ink with an underline, never coloured.
+
+## Type
+
+- **Public Sans** (variable) for everything. An institutional, plain face, close to signage and public forms. It suits work about rules and accountability, and it isn't the default dev-site Inter or Geist.
+- **IBM Plex Mono** only inside the decision log, because it is literally a log. Nowhere else: no mono labels.
+- Scale (1.25): 0.8 / 1 / 1.25 / 1.563 / 1.953 / 2.441 / 3.052 rem. Body 1.0625rem, line height 1.6. Headline weight 620, tracking -0.02em.
+- Sentence case everywhere. No all-caps labels, no eyebrows above headings.
+
+## Layout
+
+Single column, left aligned, measure about 40rem for prose. The log is allowed wider (about 52rem). Generous top space; header is name left, nav right.
+
+```
+Daniel Olaleye                         Work  Writing  About
+
+I build AI agent systems and
+make them safe to run.
+
+coding agent    read  src/routes/orders.ts          allowed
+coding agent    read  .env                          denied     secrets are unreadable
+assistant       assign course to store 14           held       waits for an admin
+...
+
+Intro paragraph (3 sentences)
+
+Selected work            (two rows, title + one line + year)
+Things I run             (two rows)
+Contact line
+```
+
+## Motion
+
+One moment: on page load the log rows arrive one after another, like entries landing. Nothing else animates. With reduced motion, all rows are shown at once. Without JavaScript nothing is lost (CSS only).
+
+## Avoided on purpose
+
+Cream background with terracotta, dark page with neon accent, card grids, gradient washes, all-caps eyebrows, mono meta labels, middle-dot meta strings, arrows appended to links, numbered section markers, fade-up on every section.
