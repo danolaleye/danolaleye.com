@@ -1,6 +1,6 @@
 ---
 title: An AI software factory for a dev team
-summary: I designed and built the system that hands tickets to coding agents and gets reviewed pull requests back, with no path for an agent to reach production.
+summary: I designed and built the system that hands tickets to coding agents and gets reviewed pull requests back, with a sandbox and risk tiers deciding what an agent may do.
 year: 2026
 order: 1
 role: Designed it, built it and runs it; available to the whole company
@@ -49,8 +49,8 @@ I wrote the full design first, with the phases, autonomy tiers, verification lay
 
 I tested the reviewer against two planted bugs that the test suite missed: a date check that accepted an invalid leap day, and an auth check that accepted an empty signature. It caught both and marked them as blocking.
 
-Two things broke early. The sandbox protects git's own folder, so agents couldn't create a worktree inside it. The runner now creates the worktree first and starts the agent inside it. Tickets marked ready before the work they depended on would also fail and stall, so I added dependencies to the spec, and the dispatcher now holds those tickets until their prerequisites merge.
+Early on, tickets marked ready before the work they depended on would fail and stall, so I added dependencies to the spec, and the dispatcher now holds those tickets until their prerequisites merge.
 
 ## Trade-offs and what's next
 
-Our private repositories are on a GitHub plan without branch protection. For now the sandbox refuses merges, and any push to the main branch that didn't come from a merged pull request pauses the board and raises an alert. The next step is to enforce that on GitHub's side. After that I want to build the hidden test scenarios I've designed. The building agent never sees them, which is what would let the lowest-risk changes ship on verification alone.
+Branch protection isn't on yet, so the sandbox is the control that stops merges, and any push to the main branch that didn't come from a merged pull request pauses the board and raises an alert. The next step is to enforce that on GitHub's side. After that I want to build the hidden test scenarios I've designed. The building agent never sees them, which is what would let the lowest-risk changes ship on verification alone.

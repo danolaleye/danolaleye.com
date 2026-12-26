@@ -10,7 +10,7 @@ stack:
   - D1
   - OAuth 2.0 with Clerk
 facts:
-  - Head office of a 52-store franchise manages training through Claude
+  - Built so head office can manage training for 52 stores through Claude
   - Every change the AI proposes waits for an admin
   - Two bypasses found in security review and closed before launch
 diagram: mcp
@@ -42,4 +42,4 @@ It shipped in four days. I verified it on staging through the real connector: I 
 
 A signed-in AI client carries the admin's role today, and the approval queue is what keeps it from changing anything on its own. The next step is narrower permissions per tool, so a client that only needs to read can't propose changes at all.
 
-What I'd tell another engineer: start with the AI able to change nothing on its own, and put a person in front of every write. Then look hard at what that person actually sees, because the approval step is only as good as that screen. If the summary can lie, the human check is just for show.
+Start with the AI able to change nothing on its own, and put a person in front of every write. Then look hard at what that person actually sees, because the approval step is only as good as that screen. If the summary can lie, the human check is just for show.
