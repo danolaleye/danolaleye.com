@@ -105,3 +105,23 @@ Daniel liked the layout but flagged the dark console as generic AI-site styling 
 - The "Now" line moved to the sidebar; edit `src/lib/now.ts` monthly.
 - Section headings are stronger: ink, larger, with a rule under them, and no doubled line beneath.
 - Home detection fixed, so the Work and Experience links follow the scroll on the home page.
+
+## Playground engine: from TypeScript to the gateway's Go engine (planned, week 19)
+
+Today the playground runs `src/lib/policy.ts`, a tested TypeScript engine that mirrors the rules of the AI software factory and the MCP approval queue. In week 19 of the plan it switches to the real policy engine from the gateway project (Go), compiled to WebAssembly.
+
+**How it works**
+- **Engine.** The gateway's `policy/` package: request in (agent, tool, arguments), decision out (outcome, deciding rule, reason, trace). No network, storage or server code, so it can run anywhere.
+- **Wrapper.** `cmd/wasm` in the gateway repo exposes one JavaScript function, `decide(actor, request)`, returning JSON.
+- **Build.** TinyGo to WebAssembly, a few hundred KB (standard Go would be 2–3 MB). The gateway's CI builds it on every change and publishes the `.wasm` as a release asset.
+- **On this site.** The build copies the `.wasm` and TinyGo's `wasm_exec.js` into `public/engine/`. `Playground.astro` loads them only when the playground nears the viewport, then routes decisions to Go.
+- **Parsing.** The text box keeps its TypeScript tokenizer: it turns "read .env" into a structured request. Only the decision comes from Go.
+- **Fallback.** `policy.ts` answers until the engine loads, and if WebAssembly is unavailable. The page never breaks.
+- **Parity.** A shared `cases.json` (request, expected outcome and rule, including every example on the page) runs in the gateway's Go tests and in this repo's Vitest suite. A disagreement fails the build in whichever repo changed.
+- **Copy.** The note under the playground becomes "the policy engine from my gateway, running in your browser", linking to the Go package.
+
+**Checks before it ships**
+- The network tab shows the `.wasm` loading and decisions coming from it.
+- All shared cases pass in both repos.
+- With WebAssembly disabled, the playground still answers (TypeScript fallback).
+- Lighthouse performance stays at 95 or above (the engine loads late, so it shouldn't affect first paint).
