@@ -33,7 +33,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isHome = Astro.url.pathname.replace(/(index)?(\.html)?$/, '') === '/';
 const nav = [
   { href: '/#work', label: 'Work', active: path.startsWith('/work'), section: 'work' },
-  ...(isHome ? [{ href: '/#experience', label: 'Experience', active: false, section: 'experience' }] : []),
+  { href: '/#experience', label: 'Experience', active: false, section: 'experience' },
   ...(posts.length ? [{ href: '/writing', label: 'Writing', active: path.startsWith('/writing') }] : []),
   { href: '/about', label: 'About', active: path.startsWith('/about') },
 ];
