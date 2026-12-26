@@ -244,6 +244,12 @@ a:hover {
   .diagram-scroll .flow {
     min-width: 36rem;
   }
+
+  /* A soft fade on the right edge says there is more to swipe. */
+  .diagram-scroll {
+    -webkit-mask-image: linear-gradient(to right, #000 85%, transparent);
+    mask-image: linear-gradient(to right, #000 85%, transparent);
+  }
 }
 
 /* Diagrams run once when they scroll into view: a request lights each step in turn.

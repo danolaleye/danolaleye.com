@@ -180,7 +180,12 @@ const products = [
 
   .projects {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 4.5rem;
+  }
+
+  .project {
+    min-width: 0;
   }
 
   .diagram {
