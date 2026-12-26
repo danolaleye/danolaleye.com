@@ -12,7 +12,7 @@ stack:
   - GitHub Actions
 facts:
   - Reads had grown from about 600M to 2B rows a day
-  - The new alert would have fired weeks before the outage
+  - CI now fails the build on any full table scan in the hot paths
   - Test suite cut from 10 minutes to about 80 seconds
 diagram: reads
 ---
@@ -38,7 +38,7 @@ Database reads had grown from about 600 million rows a day in mid-October to abo
 
 ## How it went
 
-Reads came back under the ceiling, and the alert has stayed quiet since the fix. Along the way I cut the test suite from 10 minutes to about 80 seconds. Booting a fresh Workers runtime for every test file was 94% of the run, so I made each test worker reuse one runtime.
+The alert stayed quiet after the fix. Along the way I cut the test suite from 10 minutes to about 80 seconds. Booting a fresh Workers runtime for every test file was 94% of the run, so I made each test worker reuse one runtime.
 
 ## What I'd add next
 

@@ -41,5 +41,3 @@ It shipped in four days. I verified it on staging through the real connector: I 
 ## Trade-offs and what's next
 
 A signed-in AI client carries the admin's role today, and the approval queue is what keeps it from changing anything on its own. The next step is narrower permissions per tool, so a client that only needs to read can't propose changes at all.
-
-Start with the AI able to change nothing on its own, and put a person in front of every write. Then look hard at what that person actually sees, because the approval step is only as good as that screen. If the summary can lie, the human check is just for show.

@@ -24,7 +24,7 @@ A coding agent can write a change in minutes. Someone still has to decide whethe
 ## What I decided, and why
 
 - **Use the issue board the team already had** as the control plane. It already held the tickets, projects and people. A developer portal would have duplicated all of that, and it still wouldn't write code.
-- **Run each agent under the assigned developer's own Claude seat and GitHub identity.** There's no shared bot account, so every change traces back to a person.
+- **Run each agent under the assigned developer's own Claude seat and GitHub identity.** There's no shared bot account, so every change traces back to the developer it's assigned to. The trade-off is that an agent carries that developer's GitHub access, so the sandbox has to be what limits it.
 - **Set oversight by how hard a change is to undo.** Migrations, auth, CI and restricted data always get a person and a security review. Code can raise a ticket's risk tier, and nothing can lower it.
 - **Keep the decisions that matter out of the model wherever I could.** A spec checker decides whether a ticket is ready. A diff checker raises the tier when a change touches human-owned files. The sandbox limits what an agent can read and reach. The agent is also told to treat ticket text as data and report any ticket that asks for secrets or production access, but that's an instruction to the model, so the sandbox is what actually stops it.
 - **Review with a fresh agent that tries to break the tests.** The reviewer never sees the author's reasoning. It puts the changed code back to the old version and expects the tests to fail, which proves they cover the change.
@@ -53,4 +53,4 @@ Early on, tickets marked ready before the work they depended on would fail and s
 
 ## Trade-offs and what's next
 
-Branch protection isn't on yet, so the sandbox is the control that stops merges, and any push to the main branch that didn't come from a merged pull request pauses the board and raises an alert. The next step is to enforce that on GitHub's side. After that I want to build the hidden test scenarios I've designed. The building agent never sees them, which is what would let the lowest-risk changes ship on verification alone.
+These repositories can't use branch protection yet, so the sandbox is the control that stops merges, and any push to the main branch that didn't come from a merged pull request pauses the board and raises an alert. The next step is to enforce that on GitHub's side. After that I want to build the hidden test scenarios I've designed. The building agent never sees them, which is what would let the lowest-risk changes ship on verification alone.
