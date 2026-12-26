@@ -108,6 +108,11 @@ const products = [
             </li>
           ))}
         </ul>
+        {posts.length > 3 && (
+          <p class="all-writing">
+            <a href="/writing">See all {posts.length} posts</a>
+          </p>
+        )}
       </section>
     )
   }
@@ -196,6 +201,12 @@ const products = [
 
   .project.compact .facts {
     margin-top: 1rem;
+  }
+
+  .all-writing {
+    margin: 1rem 0 0;
+    font-size: 0.9375rem;
+    font-weight: 600;
   }
 
   .read {
