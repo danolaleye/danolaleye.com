@@ -3,6 +3,11 @@ import Base from '../../layouts/Base.astro';
 import { publishedPosts, readingMinutes, formatShortDate } from '../../lib/posts';
 
 const posts = await publishedPosts();
+// Reminder that fires in the build output: at 15 posts, a single list grouped by year gets long. Add topic tags then.
+const TAGS_AT = 15;
+if (posts.length >= TAGS_AT) {
+  console.warn(`\n[writing] ${posts.length} posts published. Time to add topic tags and a filter to the Writing page (see DESIGN.md, "When writing grows").\n`);
+}
 const years = [...new Set(posts.map((p) => p.data.published.getUTCFullYear()))];
 ---
 

@@ -125,3 +125,9 @@ Today the playground runs `src/lib/policy.ts`, a tested TypeScript engine that m
 - All shared cases pass in both repos.
 - With WebAssembly disabled, the playground still answers (TypeScript fallback).
 - Lighthouse performance stays at 95 or above (the engine loads late, so it shouldn't affect first paint).
+
+## When writing grows
+
+- Up to about 15 posts: one Writing page, grouped by year; the home page shows the latest three and a "See all N posts" link.
+- At 15 posts the build prints a reminder. Then add a `tags` field to posts (a few fixed topics: AI agents, security, performance, Go), show tags on each entry, and add a topic filter on the Writing page plus a page per topic.
+- Pagination only if the archive reaches the hundreds.
