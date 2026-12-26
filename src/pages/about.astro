@@ -1,15 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
-import { existsSync } from 'node:fs';
 
-const hasPhoto = existsSync(new URL('../../public/daniel.jpg', import.meta.url));
 
 ---
 
 <Base title="About" description="About Daniel Olaleye, senior software engineer in Ottawa.">
   <article class="about">
     <div class="intro">
-      {hasPhoto && <img class="photo" src="/daniel.jpg" alt="Daniel Olaleye" width="160" height="200" />}
+      <img class="photo" src="/daniel.jpg" alt="Daniel Olaleye" width="240" height="300" />
       <div class="prose">
         <h1 class="page-title">About</h1>
         <p>
@@ -58,21 +56,11 @@ const hasPhoto = existsSync(new URL('../../public/daniel.jpg', import.meta.url))
   }
 
   .photo {
-    width: 160px;
-    height: 200px;
+    width: 240px;
+    height: 300px;
     object-fit: cover;
-    border-radius: 4px;
-    filter: grayscale(0.15);
+    border-radius: 6px;
+    border: 1px solid var(--rule);
   }
 
-  @media (min-width: 52rem) {
-    .intro:has(.photo) {
-      grid-template-columns: 160px 1fr;
-      gap: 3rem;
-    }
-
-    .photo {
-      margin-top: 0.5rem;
-    }
-  }
 </style>
