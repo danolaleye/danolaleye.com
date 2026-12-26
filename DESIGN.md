@@ -163,3 +163,9 @@ Code in posts is simplified and labelled as such. Never paste client code.
 ## The 404 page (2026-12-26)
 
 "This page doesn't exist, and my agent refused to make one up." It shows the address the visitor asked for, then what one of Daniel's coding agents would do with it: look it up (not found), guess the closest page (refused: agents don't guess), write a new page (refused: making things up isn't on the allowlist), ask a person (handed to you). Then "Your call": links to the work, the playground, writing and About. The steps land one after another once; static with reduced motion. Marked noindex.
+
+## Security headers and the playground engine (2026-12-26, after the standards review)
+
+- `public/_headers`: HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, COOP. `scripts/csp.mjs` runs after every build and writes the Content-Security-Policy: scripts limited to the site's own files plus the SHA-256 hash of each inline script in the built pages; styles allow inline (code highlighting and diagram timing use style attributes). Verified with zero violations on a preview deployment.
+- `/.well-known/security.txt` (RFC 9116).
+- Playground engine: stays inside the worktree (no absolute paths, `~` or `..`), case-insensitive secret and human-owned paths with a wider secret list, every host in a network command checked, branch pushes allowed but never main or force, merges through the API refused, escaping by Unicode category with cuts on whole characters, and held summaries as labelled fields. 23 tests.

@@ -33,7 +33,7 @@ jobs:
       - run: pnpm test
       - name: Share images
         run: CHROME=google-chrome pnpm og
-      - run: pnpm exec astro build
+      - run: pnpm run build
       - name: Deploy to Cloudflare Pages
         if: env.CLOUDFLARE_API_TOKEN != ''
         run: pnpm exec wrangler pages deploy dist --project-name danolaleye --branch main --commit-dirty=true

@@ -1,7 +1,7 @@
 ---
 // Runs the site's policy engine on one request at build time and shows the result inline.
 // The output is real engine output, so it changes if the rules change.
-import { decide, tokenize, type Actor } from '../../lib/policy';
+import { decide, tokenize, revealHidden, type Actor } from '../../lib/policy';
 
 interface Props {
   actor: Actor;
@@ -11,11 +11,10 @@ interface Props {
 }
 const { actor, request, note } = Astro.props;
 const d = decide(actor, request);
-const INVISIBLE = /[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g;
-const hidden = INVISIBLE.test(request);
+const hidden = revealHidden(request) !== request;
 // The text the agent supplied (everything after the tool name), with only the hidden characters spelled out.
 const text = tokenize(request).slice(1).join(' ');
-const spelled = text.replace(INVISIBLE, (c) => `\\u{${c.codePointAt(0)!.toString(16).toUpperCase()}}`);
+const spelled = revealHidden(text);
 const who = actor === 'coding-agent' ? 'A coding agent' : 'An admin assistant over MCP';
 const label = { allowed: 'Allowed', held: 'Handed to a person', refused: 'Refused' }[d.outcome];
 ---
