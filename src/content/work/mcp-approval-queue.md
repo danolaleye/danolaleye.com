@@ -18,7 +18,7 @@ diagram: mcp
 
 ## The situation
 
-Head office at a 52-store retail franchise wanted to manage staff training by talking to Claude: "assign the probation quiz to the new staff at this store, due Friday." That puts an AI in front of a system every store uses daily. If the model misread a request, or picked up a bad instruction from something it read, a wrong change could land before anyone noticed.
+Head office at a 52-store retail franchise wanted to manage staff training by talking to Claude. That puts an AI in front of a system every store uses daily. If the model misread a request, or picked up a bad instruction from something it read, a wrong change could land before anyone noticed.
 
 ## What I decided, and why
 

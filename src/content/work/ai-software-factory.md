@@ -1,6 +1,6 @@
 ---
-title: An AI software factory for a dev team
-summary: I designed and built the system that hands tickets to coding agents and gets reviewed pull requests back, with a sandbox and risk tiers deciding what an agent may do.
+title: An AI software factory where the sandbox decides what agents may do
+summary: I designed and built the system that hands tickets to coding agents and gets reviewed pull requests back.
 year: 2026
 order: 1
 role: Designed it, built it and runs it; available to the whole company
@@ -40,12 +40,12 @@ In practice, that looks like this:
 | Read the .env file | <span class="denied">Refused</span> | The sandbox keeps secret files unreadable |
 | Call the cloud provider's API | <span class="denied">Refused</span> | Not on the network allowlist |
 | Change a database migration | <span class="held">Handed to a person</span> | Migrations are human-owned, so the tier goes up |
-| Merge its own pull request | <span class="denied">Refused</span> | People merge |
+| Merge its own pull request | <span class="denied">Refused</span> | The sandbox blocks merges, and a push to main that didn't come from a merged pull request pauses the board |
 | Deploy to production | <span class="denied">Refused</span> | The sandbox refuses production deploys |
 
 ## How it went
 
-I wrote the full design first, with the phases, autonomy tiers, verification layers, risks and what to measure. Then I built the core and had it running in production within a week. In its first week it made 49 automated runs across 24 tickets on two live client platforms, a farmland deal platform and a retail data platform. The fastest deploy-and-close step took 51 seconds. It has 314 automated tests, and anyone in the company can use it with nothing to install. No agent merged a pull request or deployed to production.
+I wrote the full design first, with the phases, autonomy tiers, verification layers, risks and what to measure. Then I built the core and had it running in production within a week. In its first week it made 49 automated runs across 24 tickets on two live client platforms, a farmland deal platform and a retail data platform. It has 314 automated tests, and anyone in the company can use it with nothing to install. No agent merged a pull request or deployed to production.
 
 I tested the reviewer against two planted bugs that the test suite missed: a date check that accepted an invalid leap day, and an auth check that accepted an empty signature. It caught both and marked them as blocking.
 

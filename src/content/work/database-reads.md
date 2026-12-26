@@ -11,9 +11,9 @@ stack:
   - Vitest
   - GitHub Actions
 facts:
-  - Reads had grown from about 600M to 2B rows a day
   - CI now fails the build on any full table scan in the hot paths
-  - Test suite cut from 10 minutes to about 80 seconds
+  - Reads had grown from about 600M to 2B rows a day
+  - Fixed two queries that took 4.2 s and 480 ms on a 650 MB table
 diagram: reads
 ---
 
@@ -38,7 +38,7 @@ Database reads had grown from about 600 million rows a day in mid-October to abo
 
 ## How it went
 
-The alert stayed quiet after the fix. Along the way I cut the test suite from 10 minutes to about 80 seconds. Booting a fresh Workers runtime for every test file was 94% of the run, so I made each test worker reuse one runtime.
+In the 142 hours after the fix, the alert raised nothing.
 
 ## What I'd add next
 
