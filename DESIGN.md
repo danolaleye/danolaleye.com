@@ -136,3 +136,13 @@ Today the playground runs `src/lib/policy.ts`, a tested TypeScript engine that m
 ## Taglines (2026-12-26)
 
 Posts can have a `tagline`: one line in Daniel's voice, shown under the title, in post lists, on the share image and in RSS (idea from Dan Abramov's overreacted.io). Lists fall back to the summary when there's no tagline.
+
+## Illustrations in posts (MDX)
+
+Posts can be `.mdx` and use these components from `src/components/post/`:
+- `<Figure caption="…">` wraps any diagram (for example `<FlowMcp />` or a new SVG), with the hairline frame used on case studies. Scrolls sideways on phones.
+- `<Compare before="…" after="…">` with `<div slot="before">` and `<div slot="after">`: two code blocks or two texts side by side, stacked on phones.
+- `<TryIt actor="coding-agent|admin-assistant" request="…" note="…" />` runs the site's policy engine on one request at build time and shows the decision inline. Real engine output.
+- `<Aside>` for a short side note.
+
+Code in posts is simplified and labelled as such. Never paste client code.

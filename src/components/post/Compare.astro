@@ -1,0 +1,58 @@
+---
+// Before and after, side by side on wide screens, stacked on phones. Put code fences or text in the two slots.
+interface Props {
+  before?: string;
+  after?: string;
+  caption?: string;
+}
+const { before = 'Before', after = 'After', caption } = Astro.props;
+---
+
+<figure class="compare">
+  <div class="panes">
+    <div class="pane">
+      <p class="label">{before}</p>
+      <slot name="before" />
+    </div>
+    <div class="pane">
+      <p class="label">{after}</p>
+      <slot name="after" />
+    </div>
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .compare {
+    margin: 2.25rem 0;
+  }
+
+  .panes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .pane :global(pre) {
+    margin: 0 !important;
+  }
+
+  .label {
+    margin: 0 0 0.4rem !important;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  figcaption {
+    margin-top: 0.6rem;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 40rem) {
+    .panes {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

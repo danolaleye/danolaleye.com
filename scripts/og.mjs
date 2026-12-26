@@ -26,10 +26,10 @@ for (const [dir, kicker] of [
   ['src/content/work', 'Case study'],
   ['src/content/writing', 'Writing'],
 ]) {
-  for (const file of readdirSync(dir).filter((f) => f.endsWith('.md'))) {
+  for (const file of readdirSync(dir).filter((f) => /\.mdx?$/.test(f))) {
     const src = readFileSync(join(dir, file), 'utf8');
     if (field(src, 'draft') === 'true') continue;
-    cards.push({ id: file.replace(/\.md$/, ''), kicker, title: field(src, 'title'), sub: field(src, 'tagline') || field(src, 'summary') });
+    cards.push({ id: file.replace(/\.mdx?$/, ''), kicker, title: field(src, 'title'), sub: field(src, 'tagline') || field(src, 'summary') });
   }
 }
 

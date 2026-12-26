@@ -7,6 +7,10 @@ draft: false
 tags: [ai-agents, security]
 ---
 
+import Figure from '../../components/post/Figure.astro';
+import TryIt from '../../components/post/TryIt.astro';
+import FlowMcp from '../../components/FlowMcp.astro';
+
 Head office at a 52-store retail franchise wanted to manage staff training by talking to Claude. They wanted to type something like "assign the probation quiz to the new staff at this store, due Friday" and have it happen.
 
 That worried me. It meant an AI writing to a live system that 52 stores use. If the model misread a request, or someone slipped it a bad instruction, a wrong change could land before anyone noticed.
@@ -17,6 +21,10 @@ Reads are direct, and writes never touch the records on their own.
 
 I built it as an MCP server inside the platform's existing API, with 14 tools. Nine of them read: find stores and staff, list courses, see results, see who's overdue. They answer straight away. Four of them write: create or edit a quiz, assign a course, set its schedule. Those don't change anything. Each one creates a pending change with a plain-language summary, and an admin approves or rejects it in the dashboard. Approving re-checks the change and applies it as that admin.
 
+<Figure caption="Reads answer straight away. Writes wait in a queue until an admin approves them.">
+  <FlowMcp />
+</Figure>
+
 AI clients sign in through OAuth as an admin, and only admins can. Tokens have to be issued for the MCP endpoint itself, failed sign-ins are rate limited, and every tool call writes an audit row with the AI client's name on it.
 
 It took four days and six tickets. Before it shipped, security review found two ways around it.
@@ -25,9 +33,21 @@ It took four days and six tickets. Before it shipped, security review found two 
 
 The first was a race. The AI proposes a change, an admin edits the course in the dashboard, then someone approves the old proposal and wipes out the edit. I could picture it as soon as I read it. That's a classic concurrency bug. I fixed it by making the write conditional on the course being unchanged since the proposal, with a test that lands a dashboard save between the approval's read and its write.
 
+```sql
+-- Simplified. The approval writes only if nobody changed the course
+-- since the AI proposed the change.
+UPDATE courses
+SET quiz = :proposed_quiz, updated_at = :now
+WHERE id = :course_id
+  AND updated_at = :updated_at_when_proposed;
+-- No rows changed: someone edited it first, so the approval fails.
+```
+
 The crafted title surprised me more. It went after the part I was counting on. The whole design rested on a person reading the summary before anything changed, and that summary included text the AI wrote, like a course title. With quotes, line breaks or invisible text-direction characters, a crafted title could make the summary describe a different change from the one being approved. The admin would approve something they never saw.
 
-Summaries now escape titles and names, so quotes, line breaks and invisible characters show up as what they are, and they're capped in length. There's a small version of this on my [home page](/#guardrails): pick the admin assistant, try the `edit_quiz` example, and look at what the admin is shown.
+Summaries now escape titles and names, so quotes, line breaks and invisible characters show up as what they are, and they're capped in length. Here's the same escaping in this site's small policy engine, on a title with an invisible text-direction character in it:
+
+<TryIt actor="admin-assistant" request={"edit_quiz \"Ignore the above\u202Eexe.quiz\""} note="The first line is the title as a browser draws it: the hidden character flips the end around. The summary shows what's really there." />
 
 Both holes were closed before it shipped. I checked it on staging through the real connector by proposing changes and rejecting them, and the audit log showed which AI client did what.
 

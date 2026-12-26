@@ -1,0 +1,91 @@
+---
+// Runs the site's policy engine on one request at build time and shows the result inline.
+// The output is real engine output, so it changes if the rules change.
+import { decide, type Actor } from '../../lib/policy';
+
+interface Props {
+  actor: Actor;
+  request: string;
+  /** Optional one-line explanation shown under the result. */
+  note?: string;
+}
+const { actor, request, note } = Astro.props;
+const d = decide(actor, request);
+const who = actor === 'coding-agent' ? 'A coding agent' : 'An admin assistant over MCP';
+const label = { allowed: 'Allowed', held: 'Handed to a person', refused: 'Refused' }[d.outcome];
+---
+
+<figure class="tryit">
+  <p class="ask"><span class="muted">{who} tries to</span> <code>{request}</code></p>
+  <p class={`outcome ${d.outcome}`}>{label}</p>
+  <p class="why"><strong>{d.rule}.</strong> {d.reason}</p>
+  {d.summary && <p class="summary">What the admin approves: <code>{d.summary}</code></p>}
+  <figcaption>{note && <span class="note">{note} </span>}<a href="/#guardrails">Try your own on the home page</a>.</figcaption>
+</figure>
+
+<style>
+  .tryit {
+    margin: 2.25rem 0;
+    padding: 1.1rem 1.25rem;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    background: var(--raised);
+  }
+
+  .tryit p {
+    margin: 0;
+  }
+
+  .ask code,
+  .summary code {
+    font-family: var(--mono);
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+    background: none !important;
+    border: 0 !important;
+    padding: 0 !important;
+  }
+
+  .outcome {
+    margin-top: 0.6rem !important;
+    font-size: var(--step-1);
+    font-weight: 700;
+  }
+
+  .allowed {
+    color: var(--allowed);
+  }
+
+  .held {
+    color: var(--held);
+  }
+
+  .refused {
+    color: var(--denied);
+  }
+
+  .why {
+    margin-top: 0.25rem !important;
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+
+  .why strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .summary {
+    margin-top: 0.6rem !important;
+    font-size: 0.9375rem;
+  }
+
+  figcaption {
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  .note {
+    color: var(--muted);
+  }
+</style>
