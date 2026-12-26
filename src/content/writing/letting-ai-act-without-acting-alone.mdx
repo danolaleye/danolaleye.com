@@ -19,15 +19,15 @@ That worried me. It meant an AI writing to a live system that 52 stores use. If 
 
 Reads are direct, and writes never touch the records on their own.
 
-I built it as an MCP server inside the platform's existing API, with 14 tools. Nine of them read: find stores and staff, list courses, see results, see who's overdue. They answer straight away. Four of them write: create or edit a quiz, assign a course, set its schedule. Those don't change anything. Each one creates a pending change with a plain-language summary, and an admin approves or rejects it in the dashboard. Approving re-checks the change and applies it as that admin.
+I built it as an MCP server inside the platform's existing API, with 14 tools. Nine of them read: find stores and staff, list courses, see results, see who's overdue. They answer straight away. Four of them write: create or edit a quiz, assign a course, set its schedule. The last one reports who is signed in. The four writes don't change anything. Each one creates a pending change with a plain-language summary, and an admin approves or rejects it in the dashboard. Approving re-checks the change and applies it as that admin.
 
 <Figure caption="Reads answer straight away. Writes wait in a queue until an admin approves them.">
   <FlowMcp />
 </Figure>
 
-AI clients sign in through OAuth as an admin, and only admins can. Tokens have to be issued for the MCP endpoint itself, failed sign-ins are rate limited, and every tool call writes an audit row with the AI client's name on it.
+AI clients sign in through OAuth as an admin, and only admins can. Tokens have to be issued for the MCP endpoint itself, failed sign-ins are rate limited, and every tool call writes an audit row naming the admin and the AI client they signed in through.
 
-It took four days and six tickets. Before it shipped, security review found two ways around it.
+It took four days and six tickets. Before it shipped, the AI security review in our pipeline found two ways around it.
 
 ## The two holes
 
@@ -45,7 +45,7 @@ WHERE id = :course_id
 
 The crafted title surprised me more. It went after the part I was counting on. The whole design rested on a person reading the summary before anything changed, and that summary included text the AI wrote, like a course title. With quotes, line breaks or invisible text-direction characters, a crafted title could make the summary describe a different change from the one being approved. The admin would approve something they never saw.
 
-Summaries now escape titles and names, so quotes, line breaks and invisible characters show up as what they are, and they're capped in length. Here's the same escaping in this site's small policy engine, on a title with two invisible text-direction characters in it:
+Summaries now escape titles and names, so quotes, line breaks and the invisible text-direction characters used in Trojan Source attacks show up as what they are, and they're capped in length. Here's the same idea in this site's small policy engine, on a title with two invisible text-direction characters in it:
 
 <TryIt actor="admin-assistant" request={"edit_quiz \"Probation quiz \u202E3 erots ot\u202C\""} note='The title stores "3 erots ot" backwards, and two hidden characters make the browser flip it for display, so it reads "to store 3". The escaped summary shows what&apos;s really there.' />
 

@@ -13,9 +13,17 @@ import { aboutGraph } from '../lib/seo';
         <h1 class="page-title">About</h1>
         <p>
           I’ve written software for a living since 2020, front end and back end. Since 2022 I’ve been at Proof
-          Digital, a startup product studio in Saskatoon, working remotely from Ottawa. I design, build and run client
-          platforms end to end: the data model, the APIs and sync jobs, the dashboards, the deployment, and the
-          monitoring that tells me when something breaks. I also lead developers on client builds.
+          Digital, a startup product studio in Saskatoon, working remotely from Ottawa. I own client platforms end to
+          end, from the data model and APIs to the dashboards, the deployment and the monitoring. I also lead
+          developers on client builds: I choose the architecture, break the work into tasks, define the API contracts
+          they build against, and review their code.
+        </p>
+        <p>
+          Most of what I run has to keep working when nobody is looking at it. A national listing feed has been in
+          production for three and a half years, and the retail syncs pull from vendor APIs that rate limit and rotate
+          their tokens. So I spend as much time on the failure cases as on the feature. I put locks where two jobs can
+          collide, dead-letter queues behind work that can fail, and monitors on data that can go stale, so I hear
+          about it before a client does.
         </p>
         <p>
           Before software I spent six years as a business analyst at an investment bank in Lagos, writing specs and
@@ -25,7 +33,7 @@ import { aboutGraph } from '../lib/seo';
         <p>
           Since 2025 I’ve written most of my code alongside AI coding agents. That’s where my interest in guardrails
           comes from. An agent is good at writing the change and unreliable at deciding whether it’s allowed to, so I
-          put those decisions in code and keep a person on anything that’s hard to undo.
+          put those decisions in the system wherever I can and keep a person on anything that’s hard to undo.
         </p>
       </div>
     </div>

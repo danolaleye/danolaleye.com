@@ -13,11 +13,34 @@ const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
 const diagrams = { factory: FlowFactory, mcp: FlowMcp, reads: FlowReads };
 
 const roles = [
-  { when: '2022 to now', what: 'Full-Stack Software Engineer, Proof Digital', detail: 'Client platforms end to end, AI agents and the guardrails around them. Lead developers on client builds.' },
+  { when: '2022 to now', what: 'Full-Stack Software Engineer, Proof Digital', detail: 'Own client platforms end to end, from the data model to the monitoring. Lead developers on client builds. Built the team’s AI software factory.' },
   { when: '2021 to 2022', what: 'Full-Stack Developer, Applauz Recognition', detail: 'Core member of the rebuild that moved an employee recognition platform from PHP to Node.js and React.' },
   { when: '2021', what: 'Full-Stack Developer, World-Wide College Tours', detail: 'Event scheduling for campus and virtual tours.' },
   { when: '2020 to 2021', what: 'Web Developer, GCMSMate', detail: 'React and Node.js, payments and external APIs.' },
   { when: '2012 to 2018', what: 'Lead Business Analyst, Chapel Hill Denham', detail: 'Requirements and specs for software at an investment bank in Lagos.' },
+];
+
+const principles = [
+  {
+    title: 'I design for the day it breaks.',
+    body: 'Two scheduled jobs once refreshed the same rotating vendor token, and the sync kept stopping. I fixed the race with a lock and a token cache, then added a monitor that catches a stalled sync within hours.',
+  },
+  {
+    title: 'I measure before I fix.',
+    body: 'When a website platform’s database reads climbed to 2 billion rows a day, I ranked every query by rows read and fixed the worst first. Then I added an alert. Replayed against the history, it would have fired weeks before the outage.',
+  },
+  {
+    title: 'The rules that matter live in the system.',
+    body: 'Our developers hand tickets to coding agents that work on live client platforms. The sandbox refuses merges, production deploys and secret files, and anything hard to undo goes to a person.',
+  },
+  {
+    title: 'I start with the problem.',
+    body: 'Six years of writing specs as an analyst taught me to pin down what done looks like before anyone writes code. That’s why every ticket our agents take starts with acceptance criteria and a risk tier.',
+  },
+  {
+    title: 'I leave systems easier to run than I found them.',
+    body: 'I cut one test suite from 10 minutes to about 80 seconds. A platform that had no tests now has more than 900, written one area at a time against what each part has to prove.',
+  },
 ];
 
 const products = [
@@ -34,20 +57,40 @@ import { homeGraph } from '../lib/seo';
 <Base jsonLd={homeGraph()}>
   <section class="about prose" aria-label="About">
     <p>
-      Hi, I’m Daniel. I like building software that people depend on every day, and lately, making AI agents safe
-      enough to trust with it. I’ve been shipping production systems for six years, front end and back end.
+      Hi, I’m Daniel. I’m a senior software engineer, and for six years I’ve built and run production systems end to
+      end, front end and back end.
     </p>
     <p>
-      Right now I’m at <a href="https://proofdigital.app">Proof Digital</a>, a startup product studio, where I design,
-      build and run client platforms end to end: a data platform for a 52-store retail franchise, a national real-estate
-      listing feed, a farmland deal platform and tools for a recruiting firm. I also built the software factory our
-      developers use to hand tickets to coding agents, with the rules about what an agent may do written in code.
+      At <a href="https://proofdigital.app">Proof Digital</a>, a startup product studio, I own client platforms from the
+      data model to the monitoring. That includes a data platform for a 52-store retail franchise, a farmland deal
+      platform, and a national real-estate listing feed I’ve kept running in production for three and a half years. I
+      lead developers on client builds and I deal directly with the clients who depend on what we ship.
     </p>
     <p>
-      I came to software from finance. I spent six years as a business analyst at an investment bank in Lagos, then
-      taught myself to code while working in accounts receivable at CRH Canada. Outside work, you’ll usually find me
-      halfway through a DIY project, planning my next trip to Japan, or spending time with my wife and our two daughters.
+      A lot of my job is deciding what a system should do when something goes wrong, like two jobs running at the same
+      moment, or a query that was fine at a thousand rows starting to cost millions of reads. Lately that includes AI
+      agents doing real work on live systems, with the limits on what they can do enforced by the system itself.
     </p>
+    <p>
+      I came to software from finance. I spent six years as a business analyst at an investment bank in Lagos before
+      teaching myself to code, and I still start with the problem before I touch the code. Outside work, you’ll usually
+      find me halfway through a DIY project, planning my next trip to Japan, or spending time with my wife and our two
+      daughters.
+    </p>
+  </section>
+
+  <section class="block" id="how" aria-labelledby="how-heading">
+    <h2 id="how-heading">How I work</h2>
+    <ul class="principles">
+      {
+        principles.map((p) => (
+          <li>
+            <h3>{p.title}</h3>
+            <p>{p.body}</p>
+          </li>
+        ))
+      }
+    </ul>
   </section>
 
   <section class="block" id="work" aria-labelledby="work-heading">
@@ -175,6 +218,25 @@ import { homeGraph } from '../lib/seo';
   }
 
 
+
+  .principles {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .principles h3 {
+    font-size: 1.0625rem;
+    margin: 0 0 0.35rem;
+  }
+
+  .principles p {
+    margin: 0;
+    color: var(--muted);
+    max-width: 62ch;
+  }
 
   .projects {
     display: grid;
