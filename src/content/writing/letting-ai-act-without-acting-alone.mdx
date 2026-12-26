@@ -47,7 +47,7 @@ The crafted title surprised me more. It went after the part I was counting on. T
 
 Summaries now escape titles and names, so quotes, line breaks and invisible characters show up as what they are, and they're capped in length. Here's the same escaping in this site's small policy engine, on a title with two invisible text-direction characters in it:
 
-<TryIt actor="admin-assistant" request={"edit_quiz \"Probation quiz \u202E3 erots ot\u202C\""} note="Two hidden characters make the browser draw part of the title backwards, so it reads as if it's about store 3. Nothing in the title says that. The escaped summary shows what's really there." />
+<TryIt actor="admin-assistant" request={"edit_quiz \"Probation quiz \u202E3 erots ot\u202C\""} note='The title stores "3 erots ot" backwards, and two hidden characters make the browser flip it for display, so it reads "to store 3". The escaped summary shows what&apos;s really there.' />
 
 Both holes were closed before it shipped. I checked it on staging through the real connector by proposing changes and rejecting them, and the audit log showed which AI client did what.
 
