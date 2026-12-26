@@ -2,7 +2,7 @@
 title: Keeping brokerage websites in sync with Canada's national listing feed
 summary: I built and own the API that keeps a live copy of Canada's national real-estate feed and serves it to brokerage websites. It has run in production since 2023, through a move from AWS to Cloudflare.
 year: 2023
-order: 2
+order: 3
 role: Built and owned end to end, from the first commit to running it in production
 stack:
   - Node.js and Express

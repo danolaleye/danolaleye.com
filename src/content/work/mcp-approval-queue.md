@@ -1,8 +1,8 @@
 ---
-title: Letting Claude manage staff training for a 52-store franchise
+title: Letting Claude manage staff training, with every change approved by a person
 summary: I designed how head office manages staff training through Claude. The AI reads what it needs, and every change it wants to make waits for an admin.
 year: 2026
-order: 3
+order: 4
 role: Designed and built the server, the sign-in and the approval queue
 stack:
   - MCP (Model Context Protocol)

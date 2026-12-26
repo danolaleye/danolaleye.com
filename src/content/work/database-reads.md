@@ -2,7 +2,7 @@
 title: Finding why a website platform read 2 billion database rows a day
 summary: I was brought in when a multi-tenant platform for realtors' websites overloaded its database. I found where the reads came from, fixed them, and made sure the next jump gets noticed early.
 year: 2026
-order: 4
+order: 5
 role: Performance, reliability and operations on a colleague's platform
 stack:
   - Cloudflare Workers
