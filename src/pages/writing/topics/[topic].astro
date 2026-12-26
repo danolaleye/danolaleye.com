@@ -1,0 +1,57 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { publishedPosts, readingMinutes, formatMediumDate, TOPICS, type Topic } from '../../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await publishedPosts();
+  const used = new Set(posts.flatMap((p) => p.data.tags));
+  return [...used].map((topic) => ({
+    params: { topic },
+    props: { topic, posts: posts.filter((p) => p.data.tags.includes(topic)) },
+  }));
+}
+
+const { topic, posts } = Astro.props as { topic: Topic; posts: Awaited<ReturnType<typeof publishedPosts>> };
+const label = TOPICS[topic];
+---
+
+<Base title={`Writing on ${label}`} description={`Posts by Daniel Olaleye on ${label.toLowerCase()}.`}>
+  <section class="list">
+    <h1 class="page-title">{label}</h1>
+    <p class="intro muted">
+      {posts.length} {posts.length === 1 ? 'post' : 'posts'} on {label.toLowerCase()}. <a href="/writing">All writing</a>
+    </p>
+    <ul class="rows">
+      {
+        posts.map((post) => (
+          <li>
+            <span class="when">{formatMediumDate(post.data.published)}</span>
+            <div>
+              <a class="what" href={`/writing/${post.id}`}>
+                {post.data.title}
+              </a>
+              <p class="detail">{post.data.summary}</p>
+              <p class="meta">{readingMinutes(post.body)} min read</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .list {
+    padding-top: 0.5rem;
+  }
+
+  .intro {
+    margin: 1rem 0 2rem;
+  }
+
+  .meta {
+    margin: 0.35rem 0 0;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+</style>

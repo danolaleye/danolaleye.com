@@ -23,6 +23,7 @@ const writing = defineCollection({
     summary: z.string(),
     published: z.coerce.date(),
     draft: z.boolean().default(false),
+    tags: z.array(z.enum(['ai-agents', 'security', 'performance', 'reliability', 'go'])).default([]),
   }),
 });
 

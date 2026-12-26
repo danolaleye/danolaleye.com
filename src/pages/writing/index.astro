@@ -1,13 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { publishedPosts, readingMinutes, formatShortDate } from '../../lib/posts';
+import { publishedPosts, readingMinutes, formatShortDate, topicCounts, FILTER_AT } from '../../lib/posts';
 
 const posts = await publishedPosts();
-// Reminder that fires in the build output: at 15 posts, a single list grouped by year gets long. Add topic tags then.
-const TAGS_AT = 15;
-if (posts.length >= TAGS_AT) {
-  console.warn(`\n[writing] ${posts.length} posts published. Time to add topic tags and a filter to the Writing page (see DESIGN.md, "When writing grows").\n`);
-}
+const topics = topicCounts(posts);
+const showFilter = posts.length >= FILTER_AT && topics.length > 1;
 const years = [...new Set(posts.map((p) => p.data.published.getUTCFullYear()))];
 ---
 
@@ -18,6 +15,18 @@ const years = [...new Set(posts.map((p) => p.data.published.getUTCFullYear()))];
       Notes from building AI agent systems and the guardrails around them, written up after the work ships. Follow along
       with the <a href="/rss.xml">RSS feed</a>.
     </p>
+    {
+      showFilter && (
+        <nav class="topics" aria-label="Topics">
+          <span class="muted">Topics:</span>
+          {topics.map((t) => (
+            <a href={`/writing/topics/${t.topic}`}>
+              {t.label} <span class="muted">{t.count}</span>
+            </a>
+          ))}
+        </nav>
+      )
+    }
     {
       years.map((year) => (
         <section class="year" aria-labelledby={`y${year}`}>
@@ -55,6 +64,14 @@ const years = [...new Set(posts.map((p) => p.data.published.getUTCFullYear()))];
 
   .year {
     margin-top: 3rem;
+  }
+
+  .topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+    margin-top: 1.5rem;
+    font-size: 0.9375rem;
   }
 
   .year h2 {

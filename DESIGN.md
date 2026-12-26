@@ -126,8 +126,9 @@ Today the playground runs `src/lib/policy.ts`, a tested TypeScript engine that m
 - With WebAssembly disabled, the playground still answers (TypeScript fallback).
 - Lighthouse performance stays at 95 or above (the engine loads late, so it shouldn't affect first paint).
 
-## When writing grows
+## Topics on writing
 
-- Up to about 15 posts: one Writing page, grouped by year; the home page shows the latest three and a "See all N posts" link.
-- At 15 posts the build prints a reminder. Then add a `tags` field to posts (a few fixed topics: AI agents, security, performance, Go), show tags on each entry, and add a topic filter on the Writing page plus a page per topic.
+- Posts carry `tags` from a fixed list in `src/lib/posts.ts` (`TOPICS`): AI agents, security, performance, reliability, Go. Add a topic there and in the schema before using it.
+- Each post shows its topics under the title, linking to `/writing/topics/<topic>`. Topic pages exist from the first post.
+- The topic filter on the Writing page appears by itself once there are `FILTER_AT` (6) posts across more than one topic.
 - Pagination only if the archive reaches the hundreds.

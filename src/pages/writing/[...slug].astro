@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { render } from 'astro:content';
-import { publishedPosts, readingMinutes, formatDate } from '../../lib/posts';
+import { publishedPosts, readingMinutes, formatDate, TOPICS } from '../../lib/posts';
 
 export async function getStaticPaths() {
   const posts = await publishedPosts();
@@ -24,6 +24,15 @@ const minutes = readingMinutes(entry.body);
       <p class="meta">
         <time datetime={entry.data.published.toISOString().slice(0, 10)}>{formatDate(entry.data.published)}</time>{`, ${minutes} min read`}
       </p>
+      {
+        entry.data.tags.length > 0 && (
+          <p class="tags">
+            {entry.data.tags.map((t) => (
+              <a href={`/writing/topics/${t}`}>{TOPICS[t]}</a>
+            ))}
+          </p>
+        )
+      }
     </header>
 
     <div class="prose body">
@@ -83,6 +92,14 @@ const minutes = readingMinutes(entry.body);
     margin: 1rem 0 0;
     font-size: 0.9375rem;
     color: var(--muted);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    margin: 0.6rem 0 0;
+    font-size: 0.875rem;
   }
 
   .body {
