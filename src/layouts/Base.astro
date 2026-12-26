@@ -92,7 +92,7 @@ const ogImage = new URL(image, Astro.site);
       <main id="main" class="content">
         <slot />
         <footer class="foot muted">
-          <p>Built with Astro and hosted on Cloudflare.</p>
+          <p>© {new Date().getFullYear()} Daniel Olaleye. The code for this site is <a href="https://github.com/danolaleye/danolaleye.com">on GitHub</a>.</p>
         </footer>
       </main>
     </div>
@@ -254,10 +254,17 @@ const ogImage = new URL(image, Astro.site);
   .content {
     min-width: 0;
     padding-bottom: 3rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* On short pages the footer sits at the bottom of the screen; on long ones it follows the content. */
+  .content > :global(:not(.foot)) {
+    flex-shrink: 0;
   }
 
   .foot {
-    margin-top: 6rem;
+    margin-top: auto;
     padding-top: 1.25rem;
     border-top: 1px solid var(--rule);
     font-size: var(--step--1);
@@ -320,6 +327,13 @@ const ogImage = new URL(image, Astro.site);
 
     .content {
       padding-top: 4.5rem;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    .content > :global(:last-child:not(.foot)),
+    .content > :global(:nth-last-child(2)) {
+      margin-bottom: 6rem;
     }
   }
 
