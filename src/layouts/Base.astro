@@ -1,5 +1,6 @@
 ---
 import '@fontsource-variable/public-sans';
+import '@fontsource-variable/newsreader/opsz.css';
 import '@fontsource/ibm-plex-mono/400.css';
 import '../styles/global.css';
 import { getCollection } from 'astro:content';
@@ -17,10 +18,11 @@ const {
 const fullTitle = title ? `${title} | Daniel Olaleye` : 'Daniel Olaleye, software engineer';
 const posts = await getCollection('writing', ({ data }) => !data.draft);
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isHome = path === '/' || path === '/index';
 const nav = [
-  { href: '/#work', label: 'Work', match: '/work' },
-  ...(posts.length ? [{ href: '/writing', label: 'Writing', match: '/writing' }] : []),
-  { href: '/about', label: 'About', match: '/about' },
+  { href: '/#work', label: 'Work', active: path.startsWith('/work') },
+  ...(posts.length ? [{ href: '/writing', label: 'Writing', active: path.startsWith('/writing') }] : []),
+  { href: '/about', label: 'About', active: path.startsWith('/about') },
 ];
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -38,57 +40,101 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#f3f5f6" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1a1f25" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#eef1f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#161b21" media="(prefers-color-scheme: dark)" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <div class="page">
-      <header class="site-header">
-        <a class="name" href="/" aria-current={path === '/' ? 'page' : undefined}>Daniel Olaleye</a>
-        <nav aria-label="Main">
-          {
-            nav.map((item) => (
-              <a href={item.href} aria-current={path.startsWith(item.match) ? 'page' : undefined}>
-                {item.label}
-              </a>
-            ))
-          }
-        </nav>
-      </header>
-      <main id="main">
+    <div class="frame">
+      <aside class="identity">
+        <div class="identity-top">
+          <a class="name" href="/">Daniel Olaleye</a>
+          <p class="role">Senior software engineer in Ottawa</p>
+          {isHome ? (
+            <h1 class="claim">I build AI agent systems and make them safe to run.</h1>
+          ) : (
+            <p class="claim">I build AI agent systems and make them safe to run.</p>
+          )}
+          <nav aria-label="Main">
+            <ul>
+              {
+                nav.map((item) => (
+                  <li>
+                    <a href={item.href} aria-current={item.active ? 'page' : undefined}>
+                      {item.label}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </nav>
+        </div>
+        <ul class="contact" aria-label="Contact">
+          <li><a href="mailto:danolaleye@gmail.com">danolaleye@gmail.com</a></li>
+          <li><a href="https://www.linkedin.com/in/dan-olaleye">LinkedIn</a></li>
+          <li><a href="https://github.com/danolaleye">GitHub</a></li>
+        </ul>
+      </aside>
+      <main id="main" class="content">
         <slot />
+        <footer class="foot muted">
+          <p>Built with Astro and hosted on Cloudflare.</p>
+        </footer>
       </main>
-      <footer class="site-footer">
-        <p>
-          <a href="mailto:danolaleye@gmail.com">danolaleye@gmail.com</a>
-          <a href="https://www.linkedin.com/in/dan-olaleye">LinkedIn</a>
-          <a href="https://github.com/danolaleye">GitHub</a>
-        </p>
-        <p class="muted">Ottawa, Canada</p>
-      </footer>
     </div>
   </body>
 </html>
 
 <style>
-  .site-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.5rem;
-    padding: 1.75rem 0;
+  .frame {
+    max-width: var(--frame);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .identity {
+    padding: 2.5rem 0 1rem;
   }
 
   .name {
-    font-weight: 620;
+    font-weight: 600;
     text-decoration: none;
+    font-size: var(--step-0);
+  }
+
+  .role {
+    color: var(--muted);
+    margin: 0.15rem 0 0;
+  }
+
+  .claim {
+    font-family: var(--serif);
+    font-weight: 450;
+    font-size: var(--display);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    font-optical-sizing: auto;
+    margin: 2rem 0 0;
+    max-width: 13ch;
+    text-wrap: balance;
+  }
+
+  nav ul,
+  .contact {
+    list-style: none;
+    margin: 0;
+    padding: 0;
   }
 
   nav {
+    margin-top: 2.25rem;
+  }
+
+  nav ul {
     display: flex;
-    gap: 1.25rem;
+    gap: 1.5rem;
   }
 
   nav a {
@@ -101,23 +147,85 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     color: var(--ink);
   }
 
-  main {
-    padding-bottom: 5rem;
+  .contact {
+    display: none;
   }
 
-  .site-footer {
+  .content {
+    min-width: 0;
+    padding-bottom: 3rem;
+  }
+
+  .foot {
+    margin-top: 6rem;
+    padding-top: 1.25rem;
     border-top: 1px solid var(--rule);
-    padding: 1.5rem 0 2.5rem;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0.5rem 2rem;
+    font-size: var(--step--1);
   }
 
-  .site-footer p {
-    margin: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.25rem;
+  /* Wide screens: identity pinned on the left, content scrolls on the right. */
+  @media (min-width: 64rem) {
+    .frame {
+      grid-template-columns: minmax(18rem, 5fr) 7fr;
+      column-gap: clamp(3rem, 6vw, 7rem);
+    }
+
+    .identity {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      height: 100dvh;
+      padding: 4.5rem 0 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    nav {
+      margin-top: 3rem;
+    }
+
+    nav ul {
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    nav a::before {
+      content: '';
+      width: 1.25rem;
+      height: 1px;
+      background: currentColor;
+      opacity: 0.5;
+      transition: width 160ms ease;
+    }
+
+    nav a:hover::before,
+    nav a[aria-current='page']::before {
+      width: 2.5rem;
+      opacity: 1;
+    }
+
+    .contact {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.9375rem;
+    }
+
+    .content {
+      padding-top: 4.5rem;
+    }
+  }
+
+  @media (min-width: 64rem) and (prefers-reduced-motion: reduce) {
+    nav a::before {
+      transition: none;
+    }
   }
 </style>

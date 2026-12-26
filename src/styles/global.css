@@ -1,38 +1,56 @@
 :root {
-  --paper: #f3f5f6;
+  --paper: #eef1f3;
+  --raised: #f8f9fa;
   --ink: #18212b;
-  --muted: #586371;
-  --rule: #d3d9df;
+  --muted: #5a6573;
+  --rule: #d2d8de;
+
+  /* The console is dark on both themes. */
+  --console: #18212b;
+  --console-raised: #212c38;
+  --console-ink: #e3e8ed;
+  --console-muted: #8996a5;
+  --console-rule: #2d3947;
+
+  /* Colour means one thing on this site: a decision. */
   --allowed: #2c6a4d;
   --held: #8f620e;
   --denied: #a1372e;
+  --allowed-on-dark: #74c69d;
+  --held-on-dark: #e6b85c;
+  --denied-on-dark: #f0897e;
 
+  --serif: 'Newsreader Variable', 'Newsreader', Georgia, serif;
   --sans: 'Public Sans Variable', 'Public Sans', system-ui, sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
-  --step--1: 0.8rem;
+  --step--1: 0.8125rem;
   --step-0: 1.0625rem;
   --step-1: 1.25rem;
-  --step-2: 1.563rem;
-  --step-3: 1.953rem;
-  --step-4: clamp(2.1rem, 5.2vw, 3.052rem);
+  --step-2: 1.625rem;
+  --step-3: 2.125rem;
+  --display: clamp(2.375rem, 3.4vw, 3.5rem);
 
-  --measure: 40rem;
-  --wide: 54rem;
-  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --measure: 38rem;
+  --frame: 82rem;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
 
   color-scheme: light dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #1a1f25;
+    --paper: #161b21;
+    --raised: #1d242c;
     --ink: #e4e8ec;
-    --muted: #9ba6b2;
-    --rule: #323a44;
-    --allowed: #73c29c;
-    --held: #e2b35a;
-    --denied: #ef8c82;
+    --muted: #9aa5b1;
+    --rule: #2e3741;
+    --console: #1f2731;
+    --console-raised: #27313d;
+    --console-rule: #364250;
+    --allowed: #74c69d;
+    --held: #e6b85c;
+    --denied: #f0897e;
   }
 }
 
@@ -44,6 +62,14 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 2rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
@@ -53,41 +79,26 @@ body {
   font-family: var(--sans);
   font-size: var(--step-0);
   line-height: 1.6;
-  font-feature-settings: 'tnum' 0;
   text-rendering: optimizeLegibility;
-}
-
-.page {
-  max-width: var(--wide);
-  margin: 0 auto;
-  padding: 0 var(--gutter);
-}
-
-.prose {
-  max-width: var(--measure);
+  -webkit-font-smoothing: antialiased;
 }
 
 h1,
 h2,
 h3 {
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  font-weight: 620;
   margin: 0;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.012em;
   text-wrap: balance;
 }
 
-h1 {
-  font-size: var(--step-4);
-}
-
 h2 {
-  font-size: var(--step-2);
+  font-size: var(--step-1);
 }
 
 h3 {
   font-size: var(--step-1);
-  letter-spacing: -0.01em;
 }
 
 p {
@@ -98,9 +109,9 @@ p {
 a {
   color: inherit;
   text-decoration-line: underline;
-  text-decoration-color: var(--rule);
-  text-decoration-thickness: 0.08em;
-  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
 }
 
 a:hover {
@@ -110,60 +121,105 @@ a:hover {
 :focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 3px;
 }
 
 .muted {
   color: var(--muted);
 }
 
-.section {
-  margin-top: 4.5rem;
-}
-
-.section > h2 {
-  margin-bottom: 1.25rem;
-}
-
-/* Lists of work, products and posts: title, then a line, year on the right. */
-.entries {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  max-width: var(--wide);
-  border-top: 1px solid var(--rule);
-}
-
-.entries li {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  column-gap: 2rem;
-  padding: 1.1rem 0;
-  border-bottom: 1px solid var(--rule);
-}
-
-.entries .title {
-  font-weight: 600;
-}
-
-.entries .line {
-  grid-column: 1;
-  color: var(--muted);
-  margin: 0.15rem 0 0;
+.prose {
   max-width: var(--measure);
 }
 
-.entries .year {
-  grid-column: 2;
-  grid-row: 1;
+/* Title of an inner page (case study, about, post). */
+.page-title {
+  font-family: var(--serif);
+  font-weight: 450;
+  font-size: clamp(2rem, 3vw, 2.875rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  font-optical-sizing: auto;
+}
+
+/* Sections in the content column: a quiet heading, then the content. */
+.block {
+  padding-top: 5.5rem;
+}
+
+.block > h2 {
+  font-size: var(--step-0);
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0;
+  margin-bottom: 1.5rem;
+}
+
+/* Rows of entries: experience, products, posts. */
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rows li {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  column-gap: 2rem;
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.rows li:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.rows .when {
   color: var(--muted);
   font-variant-numeric: tabular-nums;
+  font-size: 0.9375rem;
+  padding-top: 0.1rem;
+}
+
+.rows .what {
+  font-weight: 600;
+}
+
+.rows .detail {
+  color: var(--muted);
+  margin: 0.2rem 0 0;
+}
+
+@media (max-width: 36rem) {
+  .rows li {
+    grid-template-columns: 1fr;
+  }
+
+  .rows .when {
+    order: 2;
+  }
+}
+
+/* Diagrams stay readable on phones: they keep a minimum width and scroll sideways. */
+.diagram-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
 }
 
 @media (max-width: 40rem) {
-  .entries .line {
-    grid-column: 1 / -1;
+  .diagram-scroll .flow {
+    min-width: 36rem;
   }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .skip {
@@ -174,6 +230,7 @@ a:hover {
 .skip:focus {
   left: var(--gutter);
   top: 0.5rem;
+  z-index: 10;
   background: var(--paper);
   padding: 0.25rem 0.5rem;
 }

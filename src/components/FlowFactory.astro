@@ -1,0 +1,125 @@
+---
+// How a ticket moves through the AI software factory, and what the agent can't reach.
+const nodes = [
+  { x: 0, title: 'Spec', sub: ['criteria,', 'risk tier'] },
+  { x: 144, title: 'Agent', sub: ['own worktree,', 'in a sandbox'] },
+  { x: 288, title: 'Review', sub: ['fresh context,', 'reruns the tests'] },
+  { x: 432, title: 'A person', sub: ['reads and merges'], person: true },
+  { x: 576, title: 'Dev', sub: ['deploy proven,', 'ticket closed'] },
+];
+const w = 124;
+const h = 72;
+const y = 8;
+---
+
+<svg class="flow" viewBox="0 0 700 214" role="img" aria-labelledby="ff-title ff-desc">
+  <title id="ff-title">How a ticket moves through the AI software factory</title>
+  <desc id="ff-desc">
+    A spec goes to an agent working in its own worktree inside a sandbox, then to an independent review, then to a
+    person who merges, then to a proven deploy on dev. The agent has no path to production or secrets.
+  </desc>
+  <defs>
+    <marker id="ff-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L8 4 L0 8 z" class="arrowhead"></path>
+    </marker>
+  </defs>
+
+  {
+    nodes.slice(0, -1).map((n) => (
+      <line x1={n.x + w + 2} y1={y + h / 2} x2={n.x + 144 - 3} y2={y + h / 2} class="edge" marker-end="url(#ff-arrow)" />
+    ))
+  }
+
+  {
+    nodes.map((n) => (
+      <g class={n.person ? 'node person' : 'node'}>
+        <rect x={n.x} y={y} width={w} height={h} rx="8" />
+        <text x={n.x + 12} y={y + 24} class="t">{n.title}</text>
+        {n.sub.map((line, i) => (
+          <text x={n.x + 12} y={y + 44 + i * 16} class="s">
+            {line}
+          </text>
+        ))}
+      </g>
+    ))
+  }
+
+  <g class="blocked">
+    <line x1="206" y1={y + h + 2} x2="206" y2="152" class="edge-blocked"></line>
+    <g transform="translate(206 118)">
+      <circle r="9" class="x-bg"></circle>
+      <path d="M-4 -4 L4 4 M4 -4 L-4 4" class="x"></path>
+    </g>
+    <rect x="122" y="154" width="168" height="54" rx="8"></rect>
+    <text x="134" y="176" class="t">Production, secrets</text>
+    <text x="134" y="195" class="s">no path for agents</text>
+  </g>
+</svg>
+
+<style>
+  .flow {
+    width: 100%;
+    height: auto;
+    display: block;
+    font-family: var(--sans);
+    overflow: visible;
+  }
+
+  .node rect {
+    fill: var(--raised);
+    stroke: var(--rule);
+    stroke-width: 1;
+  }
+
+  .node.person rect {
+    stroke: var(--ink);
+    stroke-width: 1.5;
+  }
+
+  .t {
+    fill: var(--ink);
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .s {
+    fill: var(--muted);
+    font-size: 13px;
+  }
+
+  .edge {
+    stroke: var(--muted);
+    stroke-width: 1.25;
+  }
+
+  .arrowhead {
+    fill: var(--muted);
+  }
+
+  .blocked rect {
+    fill: none;
+    stroke: var(--denied);
+    stroke-dasharray: 4 3;
+  }
+
+  .blocked .s {
+    fill: var(--denied);
+  }
+
+  .edge-blocked {
+    stroke: var(--denied);
+    stroke-width: 1.25;
+    stroke-dasharray: 3 3;
+  }
+
+  .x-bg {
+    fill: var(--paper);
+    stroke: var(--denied);
+  }
+
+  .x {
+    stroke: var(--denied);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+  }
+</style>

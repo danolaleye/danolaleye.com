@@ -1,0 +1,77 @@
+---
+// Reads go straight to the records; writes wait in the approval queue for an admin.
+---
+
+<svg class="flow" viewBox="0 0 700 222" role="img" aria-labelledby="fm-title fm-desc">
+  <title id="fm-title">How the MCP server handles AI requests</title>
+  <desc id="fm-desc">
+    Claude signs in through OAuth as an admin. Read tools go straight to the records. Write tools create a pending
+    change in an approval queue, and only an admin's approval applies it to the records.
+  </desc>
+  <defs>
+    <marker id="fm-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L8 4 L0 8 z" class="arrowhead"></path>
+    </marker>
+  </defs>
+
+  <line x1="102" y1="111" x2="121" y2="111" class="edge" marker-end="url(#fm-arrow)"></line>
+  <path d="M248 99 C 262 99, 256 42, 269 42" class="edge" marker-end="url(#fm-arrow)"></path>
+  <path d="M248 123 C 262 123, 256 180, 269 180" class="edge" marker-end="url(#fm-arrow)"></path>
+  <path d="M404 42 C 500 42, 556 105, 585 105" class="edge" marker-end="url(#fm-arrow)"></path>
+  <line x1="406" y1="180" x2="425" y2="180" class="edge" marker-end="url(#fm-arrow)"></line>
+  <path d="M564 180 C 618 180, 644 172, 644 145" class="edge" marker-end="url(#fm-arrow)"></path>
+
+  <g class="node"><rect x="0" y="81" width="100" height="60" rx="8"></rect>
+    <text x="12" y="105" class="t">Claude</text><text x="12" y="124" class="s">AI client</text></g>
+  <g class="node"><rect x="124" y="81" width="124" height="60" rx="8"></rect>
+    <text x="136" y="105" class="t">OAuth sign-in</text><text x="136" y="124" class="s">admins only</text></g>
+  <g class="node"><rect x="272" y="12" width="132" height="60" rx="8"></rect>
+    <text x="284" y="36" class="t">9 read tools</text><text x="284" y="55" class="s">answer directly</text></g>
+  <g class="node"><rect x="272" y="150" width="132" height="60" rx="8"></rect>
+    <text x="284" y="174" class="t">4 write tools</text><text x="284" y="193" class="s">propose a change</text></g>
+  <g class="node person"><rect x="428" y="150" width="136" height="60" rx="8"></rect>
+    <text x="440" y="174" class="t">Approval queue</text><text x="440" y="193" class="s">an admin decides</text></g>
+  <g class="node"><rect x="588" y="81" width="112" height="60" rx="8"></rect>
+    <text x="600" y="105" class="t">Records</text><text x="600" y="124" class="s">all audited</text></g>
+</svg>
+
+<style>
+  .flow {
+    width: 100%;
+    height: auto;
+    display: block;
+    font-family: var(--sans);
+    overflow: visible;
+  }
+
+  .node rect {
+    fill: var(--raised);
+    stroke: var(--rule);
+  }
+
+  .node.person rect {
+    stroke: var(--held);
+    stroke-width: 1.5;
+  }
+
+  .t {
+    fill: var(--ink);
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .s {
+    fill: var(--muted);
+    font-size: 13px;
+  }
+
+  .edge {
+    fill: none;
+    stroke: var(--muted);
+    stroke-width: 1.25;
+  }
+
+  .arrowhead {
+    fill: var(--muted);
+  }
+</style>

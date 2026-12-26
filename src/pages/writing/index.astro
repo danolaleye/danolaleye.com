@@ -10,12 +10,12 @@ const fmt = new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: 'long', d
 
 <Base title="Writing" description="Posts by Daniel Olaleye on AI agents, guardrails and production systems.">
   <section class="list">
-    <h1>Writing</h1>
+    <h1 class="page-title">Writing</h1>
     {
       posts.length === 0 ? (
         <p class="muted prose">No posts yet.</p>
       ) : (
-        <ul class="entries">
+        <ul class="rows">
           {posts.map((post) => (
             <li>
               <a class="title" href={`/writing/${post.id}`}>
@@ -33,7 +33,7 @@ const fmt = new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: 'long', d
 
 <style>
   .list {
-    padding-top: clamp(1.5rem, 6vw, 4rem);
+    padding-top: 0.5rem;
   }
 
   h1 {

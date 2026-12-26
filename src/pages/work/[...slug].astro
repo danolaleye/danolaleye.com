@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
+import FlowFactory from '../../components/FlowFactory.astro';
+import FlowMcp from '../../components/FlowMcp.astro';
 
 export async function getStaticPaths() {
   const work = await getCollection('work');
@@ -9,12 +11,13 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+const Diagram = { factory: FlowFactory, mcp: FlowMcp }[entry.data.diagram];
 ---
 
 <Base title={entry.data.title} description={entry.data.summary}>
   <article class="case">
     <header class="prose">
-      <h1>{entry.data.title}</h1>
+      <h1 class="page-title">{entry.data.title}</h1>
       <p class="summary">{entry.data.summary}</p>
       <dl class="facts">
         <div>
@@ -31,6 +34,7 @@ const { Content } = await render(entry);
         </div>
       </dl>
     </header>
+    <figure class="diagram diagram-scroll"><Diagram /></figure>
     <div class="prose body">
       <Content />
     </div>
@@ -40,7 +44,15 @@ const { Content } = await render(entry);
 
 <style>
   .case {
-    padding-top: clamp(1.5rem, 6vw, 4rem);
+    padding-top: 0.5rem;
+  }
+
+  .diagram {
+    margin: 3rem 0 0;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    background: var(--raised);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
   }
 
   .summary {
@@ -71,7 +83,7 @@ const { Content } = await render(entry);
   }
 
   .body {
-    margin-top: 3rem;
+    margin-top: 2.5rem;
   }
 
   .body :global(h2) {

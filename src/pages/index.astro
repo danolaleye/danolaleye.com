@@ -1,39 +1,47 @@
 ---
 import Base from '../layouts/Base.astro';
-import DecisionLog from '../components/DecisionLog.astro';
+import Console from '../components/Console.astro';
+import FlowFactory from '../components/FlowFactory.astro';
+import FlowMcp from '../components/FlowMcp.astro';
 import { getCollection } from 'astro:content';
 
 const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
 const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.published.valueOf() - a.data.published.valueOf(),
 );
+const diagrams = { factory: FlowFactory, mcp: FlowMcp };
+
+const roles = [
+  { when: '2022 to now', what: 'Full-Stack Software Engineer, Proof Digital', detail: 'Client platforms end to end, AI agents and the guardrails around them. Lead developers on client builds.' },
+  { when: '2021 to 2022', what: 'Full-Stack Developer, Applauz Recognition', detail: 'Core member of the rebuild that moved an employee recognition platform from PHP to Node.js and React.' },
+  { when: '2021', what: 'Full-Stack Developer, World-Wide College Tours', detail: 'Event scheduling for campus and virtual tours.' },
+  { when: '2020 to 2021', what: 'Web Developer, GCMSMate', detail: 'React and Node.js, payments and external APIs.' },
+  { when: '2012 to 2018', what: 'Lead Business Analyst, Chapel Hill Denham', detail: 'Requirements and specs for software at an investment bank in Lagos.' },
+];
 
 const products = [
   {
     name: 'FlowBudd',
     href: 'https://flowbudd.com',
-    line: 'Church management for Canadian churches: giving, volunteer scheduling, check-in and messaging, with AI behind a gateway that guards against prompt injection.',
-    since: 2025,
+    when: 'Since 2025',
+    detail: 'Church management for Canadian churches: giving, volunteers, check-in and messaging. Its AI runs behind a gateway that guards against prompt injection.',
   },
   {
     name: 'Halekin',
     href: 'https://halekin.com',
-    line: 'Weekly companion visits for older adults in Ontario, in English and French. Its AI features redact personal details and are tested against a golden set.',
-    since: 2026,
+    when: 'Since 2026',
+    detail: 'Weekly companion visits for older adults in Ontario, in English and French. Its AI features redact personal details and are tested against a golden set.',
   },
 ];
 ---
 
 <Base>
-  <section class="hero">
-    <h1>I build AI agent systems and make them safe to run.</h1>
-    <DecisionLog />
-  </section>
+  <Console />
 
-  <section class="section prose intro">
+  <section class="block intro prose" aria-label="Introduction">
     <p>
-      I’m a senior software engineer in Ottawa. I’ve shipped production systems for six years, front end and back
-      end, for a retail chain, real-estate brokerages, a farmland deal platform and a recruiting firm.
+      I’ve shipped production systems for six years, front end and back end, for a 52-store retail franchise,
+      real-estate brokerages, a farmland deal platform and a recruiting firm.
     </p>
     <p>
       At <a href="https://proofdigital.app">Proof Digital</a> I design, build and run client platforms end to end.
@@ -41,35 +49,47 @@ const products = [
     </p>
   </section>
 
-  <section class="section" id="work" aria-labelledby="work-heading">
+  <section class="block" id="work" aria-labelledby="work-heading">
     <h2 id="work-heading">Selected work</h2>
-    <ul class="entries">
+    <div class="projects">
       {
-        work.map((item) => (
-          <li>
-            <a class="title" href={`/work/${item.id}`}>
-              {item.data.title}
-            </a>
-            <span class="year">{item.data.year}</span>
-            <p class="line">{item.data.summary}</p>
-          </li>
-        ))
+        work.map((item) => {
+          const Diagram = diagrams[item.data.diagram];
+          return (
+            <article class="project">
+              <a class="diagram diagram-scroll" href={`/work/${item.id}`} tabindex="-1" aria-hidden="true">
+                <Diagram />
+              </a>
+              <h3>
+                <a href={`/work/${item.id}`}>{item.data.title}</a>
+              </h3>
+              <p class="summary">{item.data.summary}</p>
+              <ul class="facts">
+                {item.data.facts.map((f) => (
+                  <li>{f}</li>
+                ))}
+              </ul>
+            </article>
+          );
+        })
       }
-    </ul>
+    </div>
   </section>
 
   {
     posts.length > 0 && (
-      <section class="section" aria-labelledby="writing-heading">
+      <section class="block" aria-labelledby="writing-heading">
         <h2 id="writing-heading">Writing</h2>
-        <ul class="entries">
+        <ul class="rows">
           {posts.slice(0, 3).map((post) => (
             <li>
-              <a class="title" href={`/writing/${post.id}`}>
-                {post.data.title}
-              </a>
-              <span class="year">{post.data.published.getFullYear()}</span>
-              <p class="line">{post.data.summary}</p>
+              <span class="when">{post.data.published.getFullYear()}</span>
+              <div>
+                <a class="what" href={`/writing/${post.id}`}>
+                  {post.data.title}
+                </a>
+                <p class="detail">{post.data.summary}</p>
+              </div>
             </li>
           ))}
         </ul>
@@ -77,45 +97,117 @@ const products = [
     )
   }
 
-  <section class="section" aria-labelledby="products-heading">
-    <h2 id="products-heading">Things I run</h2>
-    <p class="muted prose">Two products I built and operate on my own time. Both take real payments.</p>
-    <ul class="entries">
+  <section class="block" aria-labelledby="exp-heading">
+    <h2 id="exp-heading">Experience</h2>
+    <ul class="rows">
       {
-        products.map((p) => (
+        roles.map((r) => (
           <li>
-            <a class="title" href={p.href}>
-              {p.name}
-            </a>
-            <span class="year">since {p.since}</span>
-            <p class="line">{p.line}</p>
+            <span class="when">{r.when}</span>
+            <div>
+              <span class="what">{r.what}</span>
+              <p class="detail">{r.detail}</p>
+            </div>
           </li>
         ))
       }
     </ul>
   </section>
 
-  <section class="section prose" aria-labelledby="contact-heading">
+  <section class="block" aria-labelledby="products-heading">
+    <h2 id="products-heading">Things I run</h2>
+    <ul class="rows">
+      {
+        products.map((p) => (
+          <li>
+            <span class="when">{p.when}</span>
+            <div>
+              <a class="what" href={p.href}>
+                {p.name}
+              </a>
+              <p class="detail">{p.detail}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="block prose" aria-labelledby="contact-heading">
     <h2 id="contact-heading">Get in touch</h2>
-    <p>
+    <p class="ask">
       If you’re putting agents in front of real data and want someone who has done it, email me at
-      <a href="mailto:danolaleye@gmail.com">danolaleye@gmail.com</a>. I’m also on
-      <a href="https://www.linkedin.com/in/dan-olaleye">LinkedIn</a>.
+      <a href="mailto:danolaleye@gmail.com">danolaleye@gmail.com</a>.
     </p>
   </section>
 </Base>
 
 <style>
-  .hero {
-    padding-top: clamp(2rem, 8vw, 5rem);
-  }
-
-  .hero h1 {
-    max-width: 16ch;
-  }
-
   .intro {
     font-size: var(--step-1);
     line-height: 1.55;
+    padding-top: 3.5rem;
+  }
+
+  .projects {
+    display: grid;
+    gap: 4.5rem;
+  }
+
+  .diagram {
+    display: block;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    background: var(--raised);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+  }
+
+  .project h3 {
+    font-size: var(--step-2);
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+  }
+
+  .project h3 a {
+    text-decoration: none;
+  }
+
+  .project h3 a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+  }
+
+  .summary {
+    color: var(--muted);
+    margin: 0.6rem 0 0;
+    max-width: var(--measure);
+  }
+
+  .facts {
+    list-style: none;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    font-size: 0.9375rem;
+  }
+
+  .facts li {
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--ink);
+  }
+
+  .ask {
+    font-size: var(--step-1);
+    line-height: 1.5;
+  }
+
+  @media (max-width: 40rem) {
+    .facts {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
   }
 </style>

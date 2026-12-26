@@ -11,6 +11,8 @@ const work = defineCollection({
     order: z.number(),
     role: z.string(),
     stack: z.array(z.string()),
+    facts: z.array(z.string()).max(3),
+    diagram: z.enum(['factory', 'mcp']),
   }),
 });
 

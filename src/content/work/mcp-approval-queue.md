@@ -9,6 +9,11 @@ stack:
   - Hono on Cloudflare Workers
   - D1
   - OAuth 2.0 with Clerk
+facts:
+  - 14 tools, 9 read and 4 write
+  - Shipped in four days
+  - Two bypasses found in review, both closed
+diagram: mcp
 ---
 
 ## The ask

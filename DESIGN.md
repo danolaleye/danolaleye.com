@@ -58,3 +58,11 @@ One moment: on page load the log rows arrive one after another, like entries lan
 ## Avoided on purpose
 
 Cream background with terracotta, dark page with neon accent, card grids, gradient washes, all-caps eyebrows, mono meta labels, middle-dot meta strings, arrows appended to links, numbered section markers, fade-up on every section.
+
+## Revision 2 (2026-12-25)
+
+First version was a single narrow column with a plain table; on wide screens a third of the width was empty, and nothing carried the page. Looked at Brittany Chiang, Lee Robinson, Linear, Rauno Freiberg, Emil Kowalski and Josh Comeau. Changes:
+- Full-width split layout: identity, the positioning line (Newsreader serif) and nav pinned on the left; content scrolls on the right. Stacks on phones.
+- The decision log became a dark console panel with a live feed: a request arrives every 2.6 s, shows "checking", then gets its decision. Pauses on hover and in background tabs; static for reduced motion.
+- Each case study has a drawn diagram (factory flow with production blocked; MCP reads vs writes through the approval queue) and three proof facts.
+- Experience timeline added to the home page for recruiters.

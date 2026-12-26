@@ -10,6 +10,11 @@ stack:
   - D1
   - GitHub Actions and webhooks
   - OAuth 2.0 with PKCE
+facts:
+  - 49 automated runs across 24 tickets in its first week
+  - 314 automated tests
+  - Agents never merged or touched production
+diagram: factory
 ---
 
 ## The problem
