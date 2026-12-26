@@ -54,3 +54,5 @@ Two things broke early. The sandbox protects git's own folder, so agents couldn'
 ## Trade-offs and what's next
 
 Our private repositories are on a GitHub plan without branch protection. For now the sandbox refuses merges, and any push to the main branch that didn't come from a merged pull request pauses the board and raises an alert. The next step is to enforce that on GitHub's side. After that I want to build the hidden test scenarios I've designed. The building agent never sees them, which is what would let the lowest-risk changes ship on verification alone.
+
+What I'd tell another engineer: let the agent write the change, and let the system decide whether it's allowed to.

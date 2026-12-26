@@ -43,3 +43,5 @@ In the 142 hours after the fix, the alert stayed quiet. Along the way I cut the 
 ## What I'd add next
 
 A budget of rows read per endpoint in the tests, so volume fails the build the way a table scan does, and an uptime probe outside Cloudflare, so the alarm doesn't go down with the thing it's watching.
+
+What I'd tell another engineer: set the alarm before the fix. If you can't see the problem coming back, you haven't fixed it.
