@@ -41,7 +41,7 @@ const years = [...new Set(posts.map((p) => p.data.published.getUTCFullYear()))];
                     <a class="what" href={`/writing/${post.id}`}>
                       {post.data.title}
                     </a>
-                    <p class="detail">{post.data.summary}</p>
+                    <p class="detail">{post.data.tagline ?? post.data.summary}</p>
                     <p class="meta">{readingMinutes(post.body)} min read</p>
                   </div>
                 </li>

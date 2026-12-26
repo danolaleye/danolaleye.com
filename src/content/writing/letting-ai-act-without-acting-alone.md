@@ -1,5 +1,6 @@
 ---
 title: Letting AI act without letting it act alone
+tagline: Reads are direct. Writes wait for a person.
 summary: What I learned putting an AI in front of a system 52 stores use every day. Let it read, make every write wait for a person, and look hard at what that person sees.
 published: 2026-12-26
 draft: false

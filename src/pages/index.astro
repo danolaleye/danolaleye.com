@@ -103,7 +103,7 @@ const products = [
                 <a class="what" href={`/writing/${post.id}`}>
                   {post.data.title}
                 </a>
-                <p class="detail">{post.data.summary}</p>
+                <p class="detail">{post.data.tagline ?? post.data.summary}</p>
               </div>
             </li>
           ))}

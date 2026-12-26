@@ -132,3 +132,7 @@ Today the playground runs `src/lib/policy.ts`, a tested TypeScript engine that m
 - Each post shows its topics under the title, linking to `/writing/topics/<topic>`. Topic pages exist from the first post.
 - The topic filter on the Writing page appears by itself once there are `FILTER_AT` (6) posts across more than one topic.
 - Pagination only if the archive reaches the hundreds.
+
+## Taglines (2026-12-26)
+
+Posts can have a `tagline`: one line in Daniel's voice, shown under the title, in post lists, on the share image and in RSS (idea from Dan Abramov's overreacted.io). Lists fall back to the summary when there's no tagline.

@@ -20,6 +20,7 @@ const minutes = readingMinutes(entry.body);
   <article class="post">
     <header class="prose">
       <h1 class="page-title">{entry.data.title}</h1>
+      {entry.data.tagline && <p class="tagline">{entry.data.tagline}</p>}
       <p class="dek">{entry.data.summary}</p>
       <p class="meta">
         <time datetime={entry.data.published.toISOString().slice(0, 10)}>{formatDate(entry.data.published)}</time>{`, ${minutes} min read`}
@@ -79,6 +80,12 @@ const minutes = readingMinutes(entry.body);
 <style>
   .post {
     padding-top: 0.5rem;
+  }
+
+  .tagline {
+    margin: 0.6rem 0 0;
+    font-size: var(--step-1);
+    font-weight: 500;
   }
 
   .dek {

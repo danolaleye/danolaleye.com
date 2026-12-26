@@ -11,7 +11,7 @@ export async function GET(context) {
     site: context.site,
     items: posts.map((post) => ({
       title: post.data.title,
-      description: post.data.summary,
+      description: post.data.tagline ? `${post.data.tagline} ${post.data.summary}` : post.data.summary,
       pubDate: post.data.published,
       link: `/writing/${post.id}`,
     })),

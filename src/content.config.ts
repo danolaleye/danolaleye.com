@@ -20,6 +20,8 @@ const writing = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/writing' }),
   schema: z.object({
     title: z.string(),
+    /** Optional one-liner in Daniel's voice, shown under the title and in lists. */
+    tagline: z.string().optional(),
     summary: z.string(),
     published: z.coerce.date(),
     draft: z.boolean().default(false),

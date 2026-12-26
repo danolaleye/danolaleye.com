@@ -29,7 +29,7 @@ for (const [dir, kicker] of [
   for (const file of readdirSync(dir).filter((f) => f.endsWith('.md'))) {
     const src = readFileSync(join(dir, file), 'utf8');
     if (field(src, 'draft') === 'true') continue;
-    cards.push({ id: file.replace(/\.md$/, ''), kicker, title: field(src, 'title'), sub: field(src, 'summary') });
+    cards.push({ id: file.replace(/\.md$/, ''), kicker, title: field(src, 'title'), sub: field(src, 'tagline') || field(src, 'summary') });
   }
 }
 
