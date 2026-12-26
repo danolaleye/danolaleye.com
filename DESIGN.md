@@ -91,7 +91,7 @@ Daniel liked the layout but flagged the dark console as generic AI-site styling 
 
 ## Revision 6 (2026-12-26): the blog
 
-- Post pages: title, standfirst (the summary), date and reading time; styles for headings, lists, quotes, inline code, code blocks (Shiki, light and dark themes), images with captions, tables and rules; a closing note with photo and email; earlier and later post links; RSS.
+- Post pages: title, standfirst (the summary), date and reading time; styles for headings, lists, quotes, inline code, code blocks (Shiki, VS Code Dark+ in both site themes), images with captions, tables and rules; a closing note with photo and email; earlier and later post links; RSS.
 - Writing index grouped by year, with date, summary and reading time.
 - Dates are calendar days formatted in UTC so they never slip a day.
 - `pnpm og` renders a share image for every case study and published post; `pnpm run deploy` runs it first.

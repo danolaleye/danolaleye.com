@@ -7,7 +7,7 @@ export default defineConfig({
   trailingSlash: 'never',
   build: { format: 'file' },
   markdown: {
-    shikiConfig: { themes: { light: 'github-light', dark: 'github-dark-dimmed' }, defaultColor: false },
+    shikiConfig: { theme: 'dark-plus' }, // VS Code's default dark theme; code stays dark in both site themes
   },
   integrations: [mdx(), sitemap({ filter: (page) => !page.includes('/404') })],
 });

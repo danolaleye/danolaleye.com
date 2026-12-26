@@ -375,21 +375,6 @@ a:hover {
   opacity: 1;
 }
 
-/* Code blocks in posts: Shiki writes both themes as variables, the page picks one. */
-.astro-code,
-.astro-code span {
-  color: var(--shiki-light);
-  background-color: var(--shiki-light-bg);
-}
-
-@media (prefers-color-scheme: dark) {
-  .astro-code,
-  .astro-code span {
-    color: var(--shiki-dark);
-    background-color: var(--shiki-dark-bg);
-  }
-}
-
 .visually-hidden {
   position: absolute;
   width: 1px;
