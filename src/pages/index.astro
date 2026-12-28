@@ -61,11 +61,12 @@ import { homeGraph } from '../lib/seo';
       end, front end and back end.
     </p>
     <p>
-      At <a href="https://proofdigital.app">Proof Digital</a>, a startup product studio, I own client platforms from the
-      data model to the monitoring. That includes a data platform for a 52-store retail franchise, a farmland deal
-      platform, and the API that keeps brokerage websites in sync with Canada’s national listing feed, in production since
-      2023. I cut its search across all of Canada from 56.5 seconds to 193 ms. I lead developers on client builds and work
-      directly with the clients who run their business on what we ship.
+      At <a href="https://proofdigital.app">Proof Digital</a>, a product studio, I own client platforms in
+      retail, agriculture and real estate, from the data model to the monitoring. They include the data platform a
+      52-store franchise runs on and the API that serves Canada’s national listing feed to brokerage websites. I designed
+      and built the AI software factory
+      our team uses to turn tickets into reviewed pull requests. I lead developers on client builds and work directly
+      with the clients who run their business on what we ship.
     </p>
     <p>
       I design for failure first: two jobs running at once, or a query that’s fine at a thousand rows and costs
@@ -78,20 +79,6 @@ import { homeGraph } from '../lib/seo';
       find me halfway through a DIY project, planning my next trip to Japan, or spending time with my wife and our two
       daughters.
     </p>
-  </section>
-
-  <section class="block" id="how" aria-labelledby="how-heading">
-    <h2 id="how-heading">How I work</h2>
-    <ul class="principles">
-      {
-        principles.map((p) => (
-          <li>
-            <h3>{p.title}</h3>
-            <p>{p.body}</p>
-          </li>
-        ))
-      }
-    </ul>
   </section>
 
   <section class="block" id="work" aria-labelledby="work-heading">
@@ -126,6 +113,20 @@ import { homeGraph } from '../lib/seo';
         })
       }
     </div>
+  </section>
+
+  <section class="block" id="how" aria-labelledby="how-heading">
+    <h2 id="how-heading">How I work</h2>
+    <ul class="principles">
+      {
+        principles.map((p) => (
+          <li>
+            <h3>{p.title}</h3>
+            <p>{p.body}</p>
+          </li>
+        ))
+      }
+    </ul>
   </section>
 
   <section class="block" id="guardrails" aria-labelledby="pg-heading">
