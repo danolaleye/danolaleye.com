@@ -18,22 +18,23 @@ import { aboutGraph } from '../lib/seo';
           developers on client builds.
         </p>
         <p>
-          Most of what I run has to keep working when nobody is looking at it. A national listing feed serving 223,167
-          listings has been in production since 2023. A retail platform holds about 1.2 million orders across 52 stores,
+          Most of what I run has to keep working when nobody is looking at it. The API I built to serve Canada’s national listing
+          feed, all 223,167 listings, has been in production since 2023. A retail platform holds about 1.2 million orders across 52 stores,
           and its syncs pull from vendor APIs that rate limit and rotate
           their tokens. So I spend as much time on the failure cases as on the feature. I put locks where two jobs can
           collide, dead-letter queues behind work that can fail, and monitors on data that can go stale, so I hear
           about it before a client does.
         </p>
         <p>
-          Before software I spent six years as a business analyst at an investment bank in Lagos, writing specs and
+          Before software I spent six years as a lead business analyst at an investment bank in Lagos, writing specs and
           working between the people who needed software and the people building it. I still start with what the
           person using it needs and what happens if it goes wrong.
         </p>
         <p>
           Since 2025 I’ve written most of my code alongside AI coding agents. I decide what each test must prove,
           read every one, and break the code on purpose to make sure a test can fail. That’s where my interest in
-          guardrails comes from, and why I keep a person between an agent and anything it can’t take back.
+          guardrails comes from, and why I keep a person between an agent and anything it can’t take back. I designed and built the AI
+          software factory our team uses to turn tickets into reviewed pull requests, and it works the same way.
         </p>
       </div>
     </div>
