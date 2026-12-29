@@ -12,30 +12,33 @@ import { aboutGraph } from '../lib/seo';
       <div class="prose">
         <h1 class="page-title">About</h1>
         <p>
-          I’ve built and run production software since 2020, front end and back end. Since 2022 I’ve been at Proof
-          Digital, a product studio in Saskatoon, working remotely from Ottawa. I own client platforms end to
-          end, from the data model and APIs to the dashboards, the deployment and the monitoring. I also lead
-          developers on client builds.
+          I’m a senior software engineer, and I’ve built and run production software since 2020, front end and back
+          end. Since 2022 I’ve been at Proof Digital, a product studio in Saskatoon, working remotely from Ottawa. I own
+          client platforms end to end, from the data model to the monitoring, and I build the front end too when a
+          project needs it. I also lead developers on client builds.
         </p>
         <p>
-          Most of what I run has to keep working when nobody is looking at it. The API I built to serve Canada’s national listing
-          feed, all 223,167 listings, has been in production since 2023. A retail platform holds about 1.2 million orders across 52 stores,
-          and its syncs pull from vendor APIs that rate limit and rotate
-          their tokens. So I spend as much time on the failure cases as on the feature. I put locks where two jobs can
-          collide, dead-letter queues behind work that can fail, and monitors on data that can go stale, so I hear
-          about it before a client does.
+          The API I built to serve Canada’s national listing feed, all 223,167 listings, has been in production since
+          2023. The feed sometimes drops a listing and brings it back half an hour later, so a listing is deleted only
+          when a direct lookup misses it or after a six-hour hold, and a run that would remove more than 20% of a table stops itself. I also designed
+          and own the backend of a retail platform holding about 1.2 million orders across 52 stores. Its point-of-sale
+          vendor rotates the token on every refresh, so a lock in the database lets one job refresh at a time and two
+          jobs can’t lose the token between them.
         </p>
         <p>
           Before software I spent six years as a lead business analyst at an investment bank in Lagos, writing specs and
-          working between the people who needed software and the people building it. I still start with what the
-          person using it needs and what happens if it goes wrong.
+          working between the people who needed software and the people building it. On the retail platform that meant
+          asking how the stores actually count a day and where staff actually sell. Sales are reported on each store’s own local day,
+          the way the point-of-sale counts them, and staff are tied to every store they sell at, because 17% work at
+          more than one.
         </p>
         <p>
           Since 2025 I’ve written most of my code alongside AI coding agents. I decide what each test must prove,
           read every one, and break the code on purpose to make sure a test can fail. I build guardrails into whatever an agent touches and keep a person between it
           and anything it can’t take back. I designed and built the AI software factory our team uses to turn tickets into
           reviewed pull requests. Agents there can’t merge or deploy to production, and a person merges every pull
-          request.
+          request. On the retail platform, every change Claude proposes waits for an admin to approve it, and the
+          security review before launch found two ways around that approval, and I closed both before it shipped.
         </p>
       </div>
     </div>
