@@ -22,23 +22,23 @@ const roles = [
 
 const principles = [
   {
-    title: 'I design for the day it breaks.',
-    body: 'A dealership’s inventory import keys every row by its hash, so the same file can arrive twice without harm. It skips files it has already seen, flags the data as stale after 45 minutes without an update, and field locks keep a person’s manual edits from being overwritten by the next import.',
+    title: 'A person’s edit beats the next import.',
+    body: 'Dealership staff fix vehicle listings by hand, and an automated import updates the same listings. Field locks keep their edits from being overwritten by the next file, and a file sent twice can’t undo a person’s fix.',
   },
   {
-    title: 'I measure before I fix.',
-    body: 'When a test suite took 10 minutes, I measured where the time went before touching a test. Booting a fresh runtime for every file was 94% of the run, so reusing one per worker cut it to about 80 seconds.',
+    title: 'A 10-minute test suite now runs in about 80 seconds.',
+    body: 'Booting a fresh runtime for every test file was 94% of the run, so each test worker now reuses one. A crashed shard fails after 20 minutes instead of hanging the build.',
   },
   {
-    title: 'The rules that matter live in the system.',
-    body: 'Lead forms I built never accept a social insurance number, date of birth or income, and any field that looks like credit data is dropped before it’s stored. Dealer cost sits behind its own admin-only permission.',
+    title: 'A lead form can’t store a social insurance number.',
+    body: 'Lead forms I built never accept a social insurance number, date of birth or income. Any field that looks like credit data is dropped before it’s stored.',
   },
   {
-    title: 'I set the contracts before the team builds.',
-    body: 'When I lead developers, I choose the architecture, break the work into tasks and review their code. On one client build, I defined the API contracts first, so two developers could build the dashboard against them while I built the API.',
+    title: 'Two developers built the dashboard while I built its API.',
+    body: 'On one client build, I defined the API contracts first, so the front end never waited on the back end. I chose the architecture, split the work and reviewed their code.',
   },
   {
-    title: 'I leave systems easier to run than I found them.',
+    title: 'Nobody knew who sent the file, so the upload didn’t change.',
     body: 'On a platform I took over from another developer, I merged three services into one and kept the file upload byte-compatible, because nobody knew which outside system sent the file. That left one service to run, and nothing upstream had to change.',
   },
 ];
@@ -65,17 +65,13 @@ import { homeGraph } from '../lib/seo';
       retail, agriculture and real estate, from the data model to the monitoring. They include the data platform a
       52-store franchise runs on and the API that serves Canada’s national listing feed to brokerage websites. I designed
       and built the AI software factory
-      our team uses to turn tickets into reviewed pull requests. I lead developers on client builds and work directly
+      our team uses to turn tickets into reviewed pull requests. The sandbox decides what its agents may do, and none
+      has merged a pull request or deployed to production. I lead developers on client builds and work directly
       with the clients who run their business on what we ship.
     </p>
     <p>
-      I design for failure first: two jobs running at once, or a query that’s fine at a thousand rows and costs
-      millions of reads at scale. I bring the same thinking to AI agents doing real work on live systems, where the
-      system decides what they may do and the model doesn’t get a vote.
-    </p>
-    <p>
       I came to software from finance. I spent six years as a lead business analyst at an investment bank in Lagos before
-      teaching myself to code, and I still start with the problem before I touch the code. Outside work, you’ll usually
+      teaching myself to code, and I still write the requirements before I write the code. Outside work, you’ll usually
       find me halfway through a DIY project, planning my next trip to Japan, or spending time with my wife and our two
       daughters.
     </p>
